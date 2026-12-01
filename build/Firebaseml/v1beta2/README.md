@@ -4,8 +4,8 @@ Auto-generated client library for using the **Firebase ML API (version: v1beta2)
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:19:15 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:19:15 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:24:18 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:24:18 GMT
 - **Created:** Sun, 20 Jul 2025 16:33:40 GMT
 
 
@@ -16,7 +16,36 @@ Auto-generated client library for using the **Firebase ML API (version: v1beta2)
 
 ### `projects`
 
+### `projects.operations`
+
+#### `projects.operations.get()`
+
+Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource. |
+
 ### `projects.models`
+
+#### `projects.models.delete()`
+
+Deletes a model
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The name of the model to delete. The name must have the form `projects/{project_id}/models/{model_id}` |
+
+#### `projects.models.list()`
+
+Lists the models
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageToken` | `string` | No | The next_page_token value returned from a previous List request, if any. |
+| `params.pageSize` | `integer` | No | The maximum number of items to return |
+| `params.filter` | `string` | No | A filter for the list e.g. 'tags: abc' to list models which are tagged with "abc" |
+| `params.parent` | `string` | Yes | Required. The name of the parent to list models for. The parent must have the form `projects/{project_id}' |
 
 #### `projects.models.download()`
 
@@ -25,27 +54,6 @@ Gets Download information for a model. This is meant for downloading model resou
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The name of the model to download. The name must have the form `projects/{project}/models/{model}` |
-
-#### `projects.models.patch()`
-
-Updates a model. The longrunning operation will eventually return a Model.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. |
-| `params.updateMask` | `string` | No | The update mask |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.models.list()`
-
-Lists the models
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The name of the parent to list models for. The parent must have the form `projects/{project_id}' |
-| `params.filter` | `string` | No | A filter for the list e.g. 'tags: abc' to list models which are tagged with "abc" |
-| `params.pageSize` | `integer` | No | The maximum number of items to return |
-| `params.pageToken` | `string` | No | The next_page_token value returned from a previous List request, if any. |
 
 #### `projects.models.get()`
 
@@ -64,20 +72,12 @@ Creates a model in Firebase ML. The longrunning operation will eventually return
 | `params.parent` | `string` | Yes | Required. The parent project resource where the model is to be created. The parent must have the form `projects/{project_id}` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.models.delete()`
+#### `projects.models.patch()`
 
-Deletes a model
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The name of the model to delete. The name must have the form `projects/{project_id}/models/{model_id}` |
-
-### `projects.operations`
-
-#### `projects.operations.get()`
-
-Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
+Updates a model. The longrunning operation will eventually return a Model.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource. |
+| `params.name` | `string` | Yes | The resource name of the Model. Model names have the form `projects/{project_id}/models/{model_id}` The name is ignored when creating a model. |
+| `params.updateMask` | `string` | No | The update mask |
+| `params.requestBody` | `object` | Yes | The request body. |
