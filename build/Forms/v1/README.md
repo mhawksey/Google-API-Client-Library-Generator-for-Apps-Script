@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Forms API (version: v1)** i
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:19:59 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:19:59 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:25:30 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:25:30 GMT
 - **Created:** Sun, 20 Jul 2025 16:34:04 GMT
 
 
@@ -33,15 +33,6 @@ Create a new form using the title given in the provided form message in the requ
 | `params.unpublished` | `boolean` | No | Optional. Whether the form is unpublished. If set to `true`, the form doesn't accept responses. If set to `false` or unset, the form is published and accepts responses. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `forms.setPublishSettings()`
-
-Updates the publish settings of a form. Legacy forms aren't supported because they don't have the `publish_settings` field.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.formId` | `string` | Yes | Required. The ID of the form. You can get the id from Form.form_id field. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `forms.batchUpdate()`
 
 Change the form with a batch of updates.
@@ -51,27 +42,14 @@ Change the form with a batch of updates.
 | `params.formId` | `string` | Yes | Required. The form ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-### `forms.responses`
+#### `forms.setPublishSettings()`
 
-#### `forms.responses.list()`
-
-List a form's responses.
+Updates the publish settings of a form. Legacy forms aren't supported because they don't have the `publish_settings` field.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | The maximum number of responses to return. The service may return fewer than this value. If unspecified or zero, at most 5000 responses are returned. |
-| `params.pageToken` | `string` | No | A page token returned by a previous list response. If this field is set, the form and the values of the filter must be the same as for the original request. |
-| `params.formId` | `string` | Yes | Required. ID of the Form whose responses to list. |
-| `params.filter` | `string` | No | Which form responses to return. Currently, the only supported filters are: * timestamp > *N* which means to get all form responses submitted after (but not at) timestamp *N*. * timestamp >= *N* which means to get all form responses submitted at and after timestamp *N*. For both supported filters, timestamp must be formatted in RFC3339 UTC "Zulu" format. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z". |
-
-#### `forms.responses.get()`
-
-Get one response from the form.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.formId` | `string` | Yes | Required. The form ID. |
-| `params.responseId` | `string` | Yes | Required. The response ID within the form. |
+| `params.formId` | `string` | Yes | Required. The ID of the form. You can get the id from Form.form_id field. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `forms.watches`
 
@@ -99,8 +77,8 @@ Renew an existing watch for seven days. The state of the watch after renewal is 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.formId` | `string` | Yes | Required. The ID of the Form. |
 | `params.watchId` | `string` | Yes | Required. The ID of the Watch to renew. |
+| `params.formId` | `string` | Yes | Required. The ID of the Form. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `forms.watches.list()`
@@ -110,3 +88,25 @@ Return a list of the watches owned by the invoking project. The maximum number o
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.formId` | `string` | Yes | Required. ID of the Form whose watches to list. |
+
+### `forms.responses`
+
+#### `forms.responses.get()`
+
+Get one response from the form.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.responseId` | `string` | Yes | Required. The response ID within the form. |
+| `params.formId` | `string` | Yes | Required. The form ID. |
+
+#### `forms.responses.list()`
+
+List a form's responses.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.formId` | `string` | Yes | Required. ID of the Form whose responses to list. |
+| `params.filter` | `string` | No | Which form responses to return. Currently, the only supported filters are: * timestamp > *N* which means to get all form responses submitted after (but not at) timestamp *N*. * timestamp >= *N* which means to get all form responses submitted at and after timestamp *N*. For both supported filters, timestamp must be formatted in RFC3339 UTC "Zulu" format. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z". |
+| `params.pageToken` | `string` | No | A page token returned by a previous list response. If this field is set, the form and the values of the filter must be the same as for the original request. |
+| `params.pageSize` | `integer` | No | The maximum number of responses to return. The service may return fewer than this value. If unspecified or zero, at most 5000 responses are returned. |
