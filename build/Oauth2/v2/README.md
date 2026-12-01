@@ -4,7 +4,7 @@ Auto-generated client library for using the **Google OAuth2 API (version: v2)** 
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:39:56 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:47:58 GMT
 - **Last Modified:** Fri, 01 May 2026 00:16:05 GMT
 - **Created:** Sun, 20 Jul 2025 16:44:19 GMT
 
