@@ -22,6 +22,18 @@ class Sts {
     this.v1 = {};
     this.v1.token = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/token', 'POST', apiParams, clientConfig);
 
+    this.organizations = {};
+
+    this.organizations.locations = {};
+
+    this.organizations.locations.workloadIdentityPools = {};
+
+    this.organizations.locations.workloadIdentityPools.openid = {};
+    this.organizations.locations.workloadIdentityPools.openid.getJwks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/openid/jwks', 'GET', apiParams, clientConfig);
+
+    this.organizations.locations.workloadIdentityPools.well-known = {};
+    this.organizations.locations.workloadIdentityPools.well-known.getOpenid-configuration = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/.well-known/openid-configuration', 'GET', apiParams, clientConfig);
+
     this.projects = {};
 
     this.projects.locations = {};
@@ -33,18 +45,6 @@ class Sts {
 
     this.projects.locations.workloadIdentityPools.openid = {};
     this.projects.locations.workloadIdentityPools.openid.getJwks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/openid/jwks', 'GET', apiParams, clientConfig);
-
-    this.organizations = {};
-
-    this.organizations.locations = {};
-
-    this.organizations.locations.workloadIdentityPools = {};
-
-    this.organizations.locations.workloadIdentityPools.well-known = {};
-    this.organizations.locations.workloadIdentityPools.well-known.getOpenid-configuration = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/.well-known/openid-configuration', 'GET', apiParams, clientConfig);
-
-    this.organizations.locations.workloadIdentityPools.openid = {};
-    this.organizations.locations.workloadIdentityPools.openid.getJwks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/openid/jwks', 'GET', apiParams, clientConfig);
   }
 
 /**
