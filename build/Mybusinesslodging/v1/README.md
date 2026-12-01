@@ -4,7 +4,7 @@ Auto-generated client library for using the **My Business Lodging API (version: 
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:38:36 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:45:54 GMT
 - **Last Modified:** Sun, 15 Nov 2026 16:38:36 GMT
 - **Created:** Sun, 20 Jul 2025 16:43:31 GMT
 
@@ -31,8 +31,8 @@ Updates the Lodging of a specific location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. Google identifier for this location in the form: `locations/{location_id}/lodging` |
 | `params.updateMask` | `string` | No | Required. The specific fields to update. Use "*" to update all fields, which may include unsetting empty fields in the request. Repeated field items cannot be individually updated. |
+| `params.name` | `string` | Yes | Required. Google identifier for this location in the form: `locations/{location_id}/lodging` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `locations.lodging`
