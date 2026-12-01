@@ -22,30 +22,30 @@ class Firebasecrashlytics {
     this.projects = {};
 
     this.projects.apps = {};
-    this.projects.apps.getProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.apps.updateProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
     this.projects.apps.generateAlertPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:generateAlertPolicy', 'POST', apiParams, clientConfig);
+    this.projects.apps.updateProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
+    this.projects.apps.getProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+
+    this.projects.apps.issues = {};
+    this.projects.apps.issues.batchUpdate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/issues:batchUpdate', 'POST', apiParams, clientConfig);
+    this.projects.apps.issues.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.apps.issues.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
+
+    this.projects.apps.issues.notes = {};
+    this.projects.apps.issues.notes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.apps.issues.notes.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'POST', apiParams, clientConfig);
+    this.projects.apps.issues.notes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'GET', apiParams, clientConfig);
+
+    this.projects.apps.reports = {};
+    this.projects.apps.reports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/reports', 'GET', apiParams, clientConfig);
+    this.projects.apps.reports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
 
     this.projects.apps.events = {};
     this.projects.apps.events.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events', 'GET', apiParams, clientConfig);
     this.projects.apps.events.batchGet = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events:batchGet', 'GET', apiParams, clientConfig);
 
-    this.projects.apps.reports = {};
-    this.projects.apps.reports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.apps.reports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/reports', 'GET', apiParams, clientConfig);
-
     this.projects.apps.users = {};
     this.projects.apps.users.deleteCrashReports = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-
-    this.projects.apps.issues = {};
-    this.projects.apps.issues.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.apps.issues.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
-    this.projects.apps.issues.batchUpdate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/issues:batchUpdate', 'POST', apiParams, clientConfig);
-
-    this.projects.apps.issues.notes = {};
-    this.projects.apps.issues.notes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'GET', apiParams, clientConfig);
-    this.projects.apps.issues.notes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-    this.projects.apps.issues.notes.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'POST', apiParams, clientConfig);
   }
 
 /**
