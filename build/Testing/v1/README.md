@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud Testing API (version: v1)** 
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 17:02:19 GMT
-- **Last Modified:** Sun, 15 Nov 2026 17:02:19 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:15:12 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:15:12 GMT
 - **Created:** Sun, 20 Jul 2025 16:55:39 GMT
 
 
@@ -23,8 +23,19 @@ Gets the catalog of supported test environments. May return any of the following
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.projectId` | `string` | No | For authorization, the cloud project requesting the TestEnvironmentCatalog. |
-| `params.environmentType` | `string` | Yes | Required. The type of environment that should be listed. |
 | `params.includeViewableModels` | `boolean` | No | Optional. Whether to include viewable only models in the response. This is only applicable for Android models. |
+| `params.environmentType` | `string` | Yes | Required. The type of environment that should be listed. |
+
+### `applicationDetailService`
+
+#### `applicationDetailService.getApkDetails()`
+
+Gets the details of an Android application APK.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.bundleLocation.gcsPath` | `string` | No | A path to a file in Google Cloud Storage. Example: gs://build-app-1414623860166/app%40debug-unaligned.apk These paths are expected to be url encoded (percent encoding) |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `projects`
 
@@ -46,8 +57,8 @@ Cancels unfinished test executions in a test matrix. This call returns immediate
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.testMatrixId` | `string` | Yes | Test matrix that will be canceled. |
 | `params.projectId` | `string` | Yes | Cloud project that owns the test. |
+| `params.testMatrixId` | `string` | Yes | Test matrix that will be canceled. |
 
 #### `projects.testMatrices.get()`
 
@@ -60,26 +71,35 @@ Checks the status of a test matrix and the executions once they are created. The
 
 ### `projects.deviceSessions`
 
-#### `projects.deviceSessions.patch()`
-
-PATCH /v1/projects/{projectId}/deviceSessions/deviceSessionId}:updateDeviceSession Updates the current device session to the fields described by the update_mask.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.updateMask` | `string` | No | Required. The list of fields to update. |
-| `params.name` | `string` | Yes | Optional. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `projects.deviceSessions.list()`
 
 GET /v1/projects/{project_id}/deviceSessions Lists device Sessions owned by the project user.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.filter` | `string` | No | Optional. If specified, responses will be filtered by the given filter. Allowed fields are: session_state. |
 | `params.pageSize` | `integer` | No | Optional. The maximum number of DeviceSessions to return. |
 | `params.pageToken` | `string` | No | Optional. A continuation token for paging. |
+| `params.filter` | `string` | No | Optional. If specified, responses will be filtered by the given filter. Allowed fields are: session_state. |
 | `params.parent` | `string` | Yes | Required. The name of the parent to request, e.g. "projects/{project_id}" |
+
+#### `projects.deviceSessions.patch()`
+
+PATCH /v1/projects/{projectId}/deviceSessions/deviceSessionId}:updateDeviceSession Updates the current device session to the fields described by the update_mask.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Optional. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" |
+| `params.updateMask` | `string` | No | Required. The list of fields to update. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.deviceSessions.cancel()`
+
+POST /v1/projects/{project_id}/deviceSessions/{device_session_id}:cancel Changes the DeviceSession to state FINISHED and terminates all connections. Canceled sessions are not deleted and can be retrieved or listed by the user until they expire based on the 28 day deletion policy.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.deviceSessions.get()`
 
@@ -96,24 +116,4 @@ POST /v1/projects/{project_id}/deviceSessions
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The Compute Engine project under which this device will be allocated. "projects/{project_id}" |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.deviceSessions.cancel()`
-
-POST /v1/projects/{project_id}/deviceSessions/{device_session_id}:cancel Changes the DeviceSession to state FINISHED and terminates all connections. Canceled sessions are not deleted and can be retrieved or listed by the user until they expire based on the 28 day deletion policy.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. Name of the DeviceSession, e.g. "projects/{project_id}/deviceSessions/{session_id}" |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-### `applicationDetailService`
-
-#### `applicationDetailService.getApkDetails()`
-
-Gets the details of an Android application APK.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.bundleLocation.gcsPath` | `string` | No | A path to a file in Google Cloud Storage. Example: gs://build-app-1414623860166/app%40debug-unaligned.apk These paths are expected to be url encoded (percent encoding) |
 | `params.requestBody` | `object` | Yes | The request body. |
