@@ -22,15 +22,6 @@ class Colaboratory {
     this.runtimes = {};
 
     /**
-     * Lists Colab runtimes assigned to the requesting user.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.runtimes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/runtimes', 'GET', apiParams, clientConfig);
-
-    /**
      * Deletes a Colab runtime assignment. **Best Practices:** - Avoid deleting runtimes unless necessary. Reuse runtimes for efficiency. - Open a new Jupyter session on an existing runtime for state isolation.
      * @param {object} apiParams - The parameters for the API request.
      * @param {boolean} apiParams.allowMissing - Optional. If set to `true`, and the runtime is not found, the request will succeed but no action will be taken on the server.
@@ -40,6 +31,15 @@ class Colaboratory {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.runtimes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/{+name}', 'DELETE', apiParams, clientConfig);
+
+    /**
+     * Lists Colab runtimes assigned to the requesting user.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.runtimes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/runtimes', 'GET', apiParams, clientConfig);
 
     /**
      * Gets a Colab runtime assigned to the requesting user.
