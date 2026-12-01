@@ -39,6 +39,23 @@ class Kmsinventory {
 
     this.projects = {};
 
+    this.projects.locations = {};
+
+    this.projects.locations.keyRings = {};
+
+    this.projects.locations.keyRings.cryptoKeys = {};
+
+    /**
+     * Returns aggregate information about the resources protected by the given Cloud KMS CryptoKey. By default, summary of resources within the same Cloud organization as the key will be returned, which requires the KMS organization service account to be configured(refer https://docs.cloud.google.com/kms/docs/view-key-usage#required-roles). If the KMS organization service account is not configured or key's project is not part of an organization, set fallback_scope to `FALLBACK_SCOPE_PROJECT` to retrieve a summary of protected resources within the key's project.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.fallbackScope - Optional. The scope to use if the kms organization service account is not configured.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the CryptoKey.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.locations.keyRings.cryptoKeys.getProtectedResourcesSummary = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/protectedResourcesSummary', 'GET', apiParams, clientConfig);
+
     this.projects.cryptoKeys = {};
 
     /**
@@ -68,23 +85,6 @@ class Kmsinventory {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.protectedResources.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/protectedResources:search', 'GET', apiParams, clientConfig);
-
-    this.projects.locations = {};
-
-    this.projects.locations.keyRings = {};
-
-    this.projects.locations.keyRings.cryptoKeys = {};
-
-    /**
-     * Returns aggregate information about the resources protected by the given Cloud KMS CryptoKey. By default, summary of resources within the same Cloud organization as the key will be returned, which requires the KMS organization service account to be configured(refer https://docs.cloud.google.com/kms/docs/view-key-usage#required-roles). If the KMS organization service account is not configured or key's project is not part of an organization, set fallback_scope to `FALLBACK_SCOPE_PROJECT` to retrieve a summary of protected resources within the key's project.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.fallbackScope - Optional. The scope to use if the kms organization service account is not configured.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the CryptoKey.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.locations.keyRings.cryptoKeys.getProtectedResourcesSummary = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/protectedResourcesSummary', 'GET', apiParams, clientConfig);
   }
 
 /**
