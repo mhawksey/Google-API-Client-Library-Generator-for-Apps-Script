@@ -4,7 +4,7 @@ Auto-generated client library for using the **Public Certificate Authority API (
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:43:15 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:57:05 GMT
 - **Last Modified:** Fri, 01 May 2026 00:24:59 GMT
 - **Created:** Sun, 20 Jul 2025 16:46:43 GMT
 
