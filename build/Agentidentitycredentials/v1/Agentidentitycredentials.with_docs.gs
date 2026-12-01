@@ -28,17 +28,6 @@ class Agentidentitycredentials {
     this.projects.locations.authProviders.credentials = {};
 
     /**
-     * Retrieves authorization credentials for an auth provider, or indicates what action needs to be taken to obtain credentials. If the `token` field in the response is populated, credential retrieval was successful. If one of the fields in the `result` oneof is populated, further action is required to obtain credentials, such as redirecting the user for consent. View comments on `RetrieveCredentialsResponse` for more information.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.authProvider - (Required) Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}`
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.locations.authProviders.credentials.retrieve = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:retrieve', 'POST', apiParams, clientConfig);
-
-    /**
      * Finalizes the credentials after a successful consent flow.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.authProvider - (Required) Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}`
@@ -48,6 +37,17 @@ class Agentidentitycredentials {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.locations.authProviders.credentials.finalize = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:finalize', 'POST', apiParams, clientConfig);
+
+    /**
+     * Retrieves authorization credentials for an auth provider, or indicates what action needs to be taken to obtain credentials. If the `token` field in the response is populated, credential retrieval was successful. If one of the fields in the `result` oneof is populated, further action is required to obtain credentials, such as redirecting the user for consent. View comments on `RetrieveCredentialsResponse` for more information.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.authProvider - (Required) Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.locations.authProviders.credentials.retrieve = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:retrieve', 'POST', apiParams, clientConfig);
   }
 
 /**
