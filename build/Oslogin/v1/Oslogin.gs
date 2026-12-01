@@ -24,10 +24,10 @@ class Oslogin {
     this.users.importSshPublicKey = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}:importSshPublicKey', 'POST', apiParams, clientConfig);
 
     this.users.sshPublicKeys = {};
-    this.users.sshPublicKeys.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.users.sshPublicKeys.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/sshPublicKeys', 'POST', apiParams, clientConfig);
     this.users.sshPublicKeys.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
+    this.users.sshPublicKeys.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.users.sshPublicKeys.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+    this.users.sshPublicKeys.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/sshPublicKeys', 'POST', apiParams, clientConfig);
 
     this.users.projects = {};
     this.users.projects.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
