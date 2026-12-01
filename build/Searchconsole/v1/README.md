@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Search Console API (version
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:52:53 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:52:53 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:05:37 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:05:37 GMT
 - **Created:** Sun, 20 Jul 2025 16:53:30 GMT
 
 
@@ -14,38 +14,43 @@ Auto-generated client library for using the **Google Search Console API (version
 
 ## API Reference
 
-### `sites`
+### `sitemaps`
 
-#### `sites.list()`
+#### `sitemaps.delete()`
 
- Lists the user's Search Console sites.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-
-#### `sites.get()`
-
- Retrieves information about specific site.
+Deletes a sitemap from the Sitemaps report. Does not stop Google from crawling this sitemap or the URLs that were previously crawled in the deleted sitemap.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. |
+| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
+| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
 
-#### `sites.delete()`
+#### `sitemaps.list()`
 
- Removes a site from the set of the user's Search Console sites.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. |
-
-#### `sites.add()`
-
- Adds a site to the set of the user's sites in Search Console.
+ Lists the [sitemaps-entries](/webmaster-tools/v3/sitemaps) submitted for this site, or included in the sitemap index file (if `sitemapIndex` is specified in the request).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The URL of the site to add. |
+| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
+| `params.sitemapIndex` | `string` | No |  A URL of a site's sitemap index. For example: `http://www.example.com/sitemapindex.xml`. |
+
+#### `sitemaps.submit()`
+
+Submits a sitemap for a site.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
+| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
+
+#### `sitemaps.get()`
+
+Retrieves information about a specific sitemap.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
+| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
 
 ### `searchanalytics`
 
@@ -58,44 +63,6 @@ Query your data with filters and parameters that you define. Returns zero or mor
 | `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-### `sitemaps`
-
-#### `sitemaps.submit()`
-
-Submits a sitemap for a site.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
-| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
-
-#### `sitemaps.delete()`
-
-Deletes a sitemap from the Sitemaps report. Does not stop Google from crawling this sitemap or the URLs that were previously crawled in the deleted sitemap.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
-| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
-
-#### `sitemaps.list()`
-
- Lists the [sitemaps-entries](/webmaster-tools/v3/sitemaps) submitted for this site, or included in the sitemap index file (if `sitemapIndex` is specified in the request).
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.sitemapIndex` | `string` | No |  A URL of a site's sitemap index. For example: `http://www.example.com/sitemapindex.xml`. |
-| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
-
-#### `sitemaps.get()`
-
-Retrieves information about a specific sitemap.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.siteUrl` | `string` | Yes | The site's URL, including protocol. For example: `http://www.example.com/`. |
-| `params.feedpath` | `string` | Yes | The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. |
-
 ### `urlInspection`
 
 ### `urlInspection.index`
@@ -107,6 +74,39 @@ Index inspection.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
+
+### `sites`
+
+#### `sites.get()`
+
+ Retrieves information about specific site.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.siteUrl` | `string` | Yes | The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. |
+
+#### `sites.list()`
+
+ Lists the user's Search Console sites.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+
+#### `sites.add()`
+
+ Adds a site to the set of the user's sites in Search Console.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.siteUrl` | `string` | Yes | The URL of the site to add. |
+
+#### `sites.delete()`
+
+ Removes a site from the set of the user's Search Console sites.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.siteUrl` | `string` | Yes | The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. |
 
 ### `urlTestingTools`
 
