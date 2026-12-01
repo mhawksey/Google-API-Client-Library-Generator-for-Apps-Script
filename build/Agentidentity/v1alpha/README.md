@@ -4,8 +4,8 @@ Auto-generated client library for using the **Agent Identity API (version: v1alp
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:25:43 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:25:43 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:31:06 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:31:06 GMT
 - **Created:** Sun, 15 Nov 2026 15:25:43 GMT
 
 
@@ -18,14 +18,6 @@ Auto-generated client library for using the **Agent Identity API (version: v1alp
 
 ### `projects.locations`
 
-#### `projects.locations.get()`
-
-Gets information about a location.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Resource name for the location. |
-
 #### `projects.locations.list()`
 
 Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field:
@@ -36,61 +28,31 @@ Lists information about the supported locations for this service. This method li
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | The maximum number of results to return. If not set, the service selects a default. |
-| `params.filter` | `string` | No | A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). |
 | `params.name` | `string` | Yes | The resource that owns the locations collection, if applicable. |
-| `params.pageToken` | `string` | No | A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. |
+| `params.filter` | `string` | No | A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). |
+| `params.pageSize` | `integer` | No | The maximum number of results to return. If not set, the service selects a default. |
 | `params.extraLocationTypes` | `string` | No | Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. |
+| `params.pageToken` | `string` | No | A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. |
 
-### `projects.locations.accessSummaries`
+#### `projects.locations.get()`
 
-#### `projects.locations.accessSummaries.get()`
-
-Gets details of a single access summary.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the access summary. |
-
-#### `projects.locations.accessSummaries.list()`
-
-Lists access summaries in a given project and location. Supported filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`
+Gets information about a location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
-| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
-| `params.pageToken` | `string` | No | Optional. A token identifying a page of results the server should return. |
-| `params.filter` | `string` | No | Optional. Filter string to restrict the results. Currently supports filtering by `workload_id` or `auth_provider_name`. If no filter is provided, returns all access summaries for the requested project and location. Format: `workload_id=""` or `auth_provider_name=""` |
-| `params.orderBy` | `string` | No | Optional. This field is currently ignored. Defaults to ordering by (auth_provider_id, user_id) in ascending order. |
+| `params.name` | `string` | Yes | Resource name for the location. |
 
 ### `projects.locations.authProviders`
 
-#### `projects.locations.authProviders.revokeAuthorization()`
+#### `projects.locations.authProviders.queryWorkloads()`
 
-Revokes all authorizations for a specific user on an auth provider. This deletes all authorization records associated with the user and auth provider, effectively revoking access across all agents.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.authProviders.get()`
-
-Gets details of a single auth provider.
+Queries which workloads are using a given auth provider.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the auth provider. |
-
-#### `projects.locations.authProviders.delete()`
-
-Deletes a single auth provider.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the auth provider. |
-| `params.requestId` | `string` | No | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. When paginating, all other parameters provided to `QueryWorkloads` must match the call that provided the page token. If this field is omitted, the first page is returned. |
+| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
+| `params.name` | `string` | Yes | Required. The name of the auth provider to query. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
 
 #### `projects.locations.authProviders.enable()`
 
@@ -101,27 +63,32 @@ Enables a single auth provider.
 | `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.authProviders.list()`
+#### `projects.locations.authProviders.undelete()`
 
-Lists auth providers in a given project and location.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
-| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. |
-| `params.filter` | `string` | No | Optional. Filter results. This field is currently ignored. |
-| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
-| `params.showDeleted` | `boolean` | No | Optional. Deleted auth providers will be kept with a soft-delete for 30 days before being purged. If this field is set to `true`, deleted auth providers will also be returned. |
-| `params.orderBy` | `string` | No | Optional. Currently ignored. Defaults to ordering by auth_provider_id in ascending order. |
-
-#### `projects.locations.authProviders.getIamPolicy()`
-
-Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+Undeletes a single auth provider.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-| `params.options.requestedPolicyVersion` | `integer` | No | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). |
+| `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.authProviders.revokeAuthorization()`
+
+Revokes all authorizations for a specific user on an auth provider. This deletes all authorization records associated with the user and auth provider, effectively revoking access across all agents.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.authProviders.resolveAuthorization()`
+
+Resolves an authorization for a user on an auth provider, creating one if it does not exist or returning an existing one.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The name of the auth provider to resolve authorization for. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.locations.authProviders.patch()`
 
@@ -143,45 +110,33 @@ Disables a single auth provider.
 | `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
 | `params.requestBody` | `object` | Yes | The request body. |
 
+#### `projects.locations.authProviders.getIamPolicy()`
+
+Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
+| `params.options.requestedPolicyVersion` | `integer` | No | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). |
+
 #### `projects.locations.authProviders.create()`
 
 Creates a new auth provider in a given project and location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.authProviderId` | `string` | No | Required. The ID to use for the auth provider, which will become the final segment of the auth provider's resource name. This value should be 1-63 characters, and valid characters are /a-z-/. The first character must be a lowercase letter, and the last character must be a lowercase letter or a number. |
 | `params.requestId` | `string` | No | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `params.authProviderId` | `string` | No | Required. The ID to use for the auth provider, which will become the final segment of the auth provider's resource name. This value should be 1-63 characters, and valid characters are /a-z-/. The first character must be a lowercase letter, and the last character must be a lowercase letter or a number. |
 | `params.parent` | `string` | Yes | Required. The parent resource where the auth provider is created. Format: projects/{project}/locations/{location} |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.authProviders.setIamPolicy()`
+#### `projects.locations.authProviders.get()`
 
-Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.authProviders.query()`
-
-Queries which auth providers are used by a given workload ID.
+Gets details of a single auth provider.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
-| `params.workloadId` | `string` | No | Required. The workload identifier to filter by. |
-| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
-| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. A page token, received from a previous QueryAuthProviders call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to QueryAuthProviders must match the call that provided the page token. |
-
-#### `projects.locations.authProviders.undelete()`
-
-Undeletes a single auth provider.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
-| `params.requestBody` | `object` | Yes | The request body. |
+| `params.name` | `string` | Yes | Required. The resource name of the auth provider. |
 
 #### `projects.locations.authProviders.testIamPermissions()`
 
@@ -192,24 +147,47 @@ Returns permissions that a caller has on the specified resource. If the resource
 | `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.authProviders.resolveAuthorization()`
+#### `projects.locations.authProviders.delete()`
 
-Resolves an authorization for a user on an auth provider, creating one if it does not exist or returning an existing one.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The name of the auth provider to resolve authorization for. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.authProviders.queryWorkloads()`
-
-Queries which workloads are using a given auth provider.
+Deletes a single auth provider.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. When paginating, all other parameters provided to `QueryWorkloads` must match the call that provided the page token. If this field is omitted, the first page is returned. |
+| `params.name` | `string` | Yes | Required. The resource name of the auth provider. |
+| `params.requestId` | `string` | No | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+
+#### `projects.locations.authProviders.query()`
+
+Queries which auth providers are used by a given workload ID.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.workloadId` | `string` | No | Required. The workload identifier to filter by. |
+| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
+| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. A page token, received from a previous QueryAuthProviders call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to QueryAuthProviders must match the call that provided the page token. |
 | `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
-| `params.name` | `string` | Yes | Required. The name of the auth provider to query. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
+
+#### `projects.locations.authProviders.list()`
+
+Lists auth providers in a given project and location.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.orderBy` | `string` | No | Optional. Currently ignored. Defaults to ordering by auth_provider_id in ascending order. |
+| `params.showDeleted` | `boolean` | No | Optional. Deleted auth providers will be kept with a soft-delete for 30 days before being purged. If this field is set to `true`, deleted auth providers will also be returned. |
+| `params.pageToken` | `string` | No | Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. |
+| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
+| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
+| `params.filter` | `string` | No | Optional. Filter results. This field is currently ignored. |
+
+#### `projects.locations.authProviders.setIamPolicy()`
+
+Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `projects.locations.authProviders.authorizations`
 
@@ -237,8 +215,8 @@ Gets the access control policy for a resource. Returns an empty policy if the re
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 | `params.options.requestedPolicyVersion` | `integer` | No | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). |
+| `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 
 #### `projects.locations.authProviders.authorizations.list()`
 
@@ -247,18 +225,10 @@ Lists authorizations in a given project and location.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
-| `params.orderBy` | `string` | No | Optional. This field is currently ignored. Defaults to ordering by authorization_id in ascending order. |
 | `params.filter` | `string` | No | Optional. Filter string to restrict the results. Currently supports filtering by `client_user_id` only. Format: `client_user_id=""` |
 | `params.pageToken` | `string` | No | Optional. A page token, received from a previous `ListAuthorizations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAuthorizations` must match the call that provided the page token. |
 | `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
-
-#### `projects.locations.authProviders.authorizations.get()`
-
-Gets details of a single authorization.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the authorization. |
+| `params.orderBy` | `string` | No | Optional. This field is currently ignored. Defaults to ordering by authorization_id in ascending order. |
 
 #### `projects.locations.authProviders.authorizations.setIamPolicy()`
 
@@ -268,3 +238,33 @@ Sets the access control policy on the specified resource. Replaces any existing 
 |---|---|---|---|
 | `params.resource` | `string` | Yes | REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.authProviders.authorizations.get()`
+
+Gets details of a single authorization.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the authorization. |
+
+### `projects.locations.accessSummaries`
+
+#### `projects.locations.accessSummaries.get()`
+
+Gets details of a single access summary.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the access summary. |
+
+#### `projects.locations.accessSummaries.list()`
+
+Lists access summaries in a given project and location. Supported filters: - `workload_id`: Filter by the SPIFFE ID of the agent. Example: `workload_id="spiffe://example.com/ns/default/sa/my-agent"`
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.orderBy` | `string` | No | Optional. This field is currently ignored. Defaults to ordering by (auth_provider_id, user_id) in ascending order. |
+| `params.pageToken` | `string` | No | Optional. A token identifying a page of results the server should return. |
+| `params.filter` | `string` | No | Optional. Filter string to restrict the results. Currently supports filtering by `workload_id` or `auth_provider_name`. If no filter is provided, returns all access summaries for the requested project and location. Format: `workload_id=""` or `auth_provider_name=""` |
+| `params.parent` | `string` | Yes | Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} |
+| `params.pageSize` | `integer` | No | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. |
