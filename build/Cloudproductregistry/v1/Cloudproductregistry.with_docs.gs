@@ -19,39 +19,6 @@ class Cloudproductregistry {
     this._servicePath = '';
 
 
-    this.productSuites = {};
-
-    /**
-     * Get details of a ProductSuite.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The name of the ProductSuite to retrieve. Format: productSuites/{product_suite}
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.productSuites.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Look up entities.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.lookupUri - (Required) Required. Entity uri to look up. Supported Formats: logicalProducts/{logical_product} logicalProducts/{logical_product}/variants/{variant} productSuites/{product_suite}
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.productSuites.lookupEntity = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+lookupUri}:lookupEntity', 'GET', apiParams, clientConfig);
-
-    /**
-     * Lists ProductSuites.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {integer} apiParams.pageSize - Optional. The maximum number of suites to return. The service may return fewer than this value. If unspecified, at most 100 suites will be returned. The maximum value is 500; values above 500 will be coerced to 500.
-     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous `ListProductSuites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProductSuites` must match the call that provided the page token.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.productSuites.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/productSuites', 'GET', apiParams, clientConfig);
-
     this.logicalProducts = {};
 
     /**
@@ -89,6 +56,16 @@ class Cloudproductregistry {
     this.logicalProducts.variants = {};
 
     /**
+     * Look up entities.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.lookupUri - (Required) Required. Entity uri to look up. Supported Formats: logicalProducts/{logical_product} logicalProducts/{logical_product}/variants/{variant} productSuites/{product_suite}
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.logicalProducts.variants.lookupEntity = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+lookupUri}:lookupEntity', 'GET', apiParams, clientConfig);
+
+    /**
      * Lists LogicalProductVariants matching given criteria.
      * @param {object} apiParams - The parameters for the API request.
      * @param {integer} apiParams.pageSize - Optional. The maximum number of logical product variants to return. The service may return fewer than this value. If unspecified, at most 100 logical product variants will be returned. The maximum value is 500; values above 500 will be coerced to 500.
@@ -101,16 +78,6 @@ class Cloudproductregistry {
     this.logicalProducts.variants.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/variants', 'GET', apiParams, clientConfig);
 
     /**
-     * Look up entities.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.lookupUri - (Required) Required. Entity uri to look up. Supported Formats: logicalProducts/{logical_product} logicalProducts/{logical_product}/variants/{variant} productSuites/{product_suite}
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.logicalProducts.variants.lookupEntity = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+lookupUri}:lookupEntity', 'GET', apiParams, clientConfig);
-
-    /**
      * Get details of a LogicalProductVariant.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.name - (Required) Required. The name of the LogicalProductVariant to retrieve. Format: logicalProducts/{logical_product}/variants/{variant}
@@ -119,6 +86,39 @@ class Cloudproductregistry {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.logicalProducts.variants.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.productSuites = {};
+
+    /**
+     * Look up entities.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.lookupUri - (Required) Required. Entity uri to look up. Supported Formats: logicalProducts/{logical_product} logicalProducts/{logical_product}/variants/{variant} productSuites/{product_suite}
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.productSuites.lookupEntity = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+lookupUri}:lookupEntity', 'GET', apiParams, clientConfig);
+
+    /**
+     * Lists ProductSuites.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {integer} apiParams.pageSize - Optional. The maximum number of suites to return. The service may return fewer than this value. If unspecified, at most 100 suites will be returned. The maximum value is 500; values above 500 will be coerced to 500.
+     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous `ListProductSuites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListProductSuites` must match the call that provided the page token.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.productSuites.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/productSuites', 'GET', apiParams, clientConfig);
+
+    /**
+     * Get details of a ProductSuite.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The name of the ProductSuite to retrieve. Format: productSuites/{product_suite}
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.productSuites.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
   }
 
 /**
