@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud Shell API (version: v1)** in
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:48:41 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:48:41 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:55:36 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:55:36 GMT
 - **Created:** Sun, 20 Jul 2025 16:22:44 GMT
 
 
@@ -16,6 +16,14 @@ Auto-generated client library for using the **Cloud Shell API (version: v1)** in
 
 ### `operations`
 
+#### `operations.get()`
+
+Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource. |
+
 #### `operations.list()`
 
 Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
@@ -23,10 +31,18 @@ Lists operations that match the specified filter in the request. If the server d
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | The name of the operation's parent resource. |
-| `params.filter` | `string` | No | The standard list filter. |
-| `params.pageToken` | `string` | No | The standard list page token. |
 | `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
 | `params.pageSize` | `integer` | No | The standard list page size. |
+| `params.filter` | `string` | No | The standard list filter. |
+| `params.pageToken` | `string` | No | The standard list page token. |
+
+#### `operations.delete()`
+
+Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource to be deleted. |
 
 #### `operations.cancel()`
 
@@ -37,51 +53,9 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 | `params.name` | `string` | Yes | The name of the operation resource to be cancelled. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `operations.get()`
-
-Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource. |
-
-#### `operations.delete()`
-
-Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource to be deleted. |
-
 ### `users`
 
 ### `users.environments`
-
-#### `users.environments.removePublicKey()`
-
-Removes a public SSH key from an environment. Clients will no longer be able to connect to the environment using the corresponding private key. If a key with the same content is not present, this will error with NOT_FOUND.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.environment` | `string` | Yes | Environment this key should be removed from, e.g. `users/me/environments/default`. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `users.environments.get()`
-
-Gets an environment. Returns NOT_FOUND if the environment does not exist.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. Name of the requested resource, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. |
-
-#### `users.environments.addPublicKey()`
-
-Adds a public SSH key to an environment, allowing clients with the corresponding private key to connect to that environment via SSH. If a key with the same content already exists, this will error with ALREADY_EXISTS.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.environment` | `string` | Yes | Environment this key should be added to, e.g. `users/me/environments/default`. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `users.environments.start()`
 
@@ -92,16 +66,6 @@ Starts an existing environment, allowing clients to connect to it. The returned 
 | `params.name` | `string` | Yes | Name of the resource that should be started, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `users.environments.generateAccessToken()`
-
-Generates an access token for the user's environment.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.environment` | `string` | Yes | Required. The environment to generate the access token for. |
-| `params.expireTime` | `string` | No | Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. |
-| `params.ttl` | `string` | No | Desired lifetime duration of the access token. This value must be at most 24 hours. If a value is not specified, the token's lifetime will be set to a default value of 1 hour. |
-
 #### `users.environments.authorize()`
 
 Sends OAuth credentials to a running environment on behalf of a user. When this completes, the environment will be authorized to run various Google Cloud command line tools without requiring the user to manually authenticate.
@@ -109,4 +73,40 @@ Sends OAuth credentials to a running environment on behalf of a user. When this 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Name of the resource that should receive the credentials, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `users.environments.get()`
+
+Gets an environment. Returns NOT_FOUND if the environment does not exist.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. Name of the requested resource, for example `users/me/environments/default` or `users/someone@example.com/environments/default`. |
+
+#### `users.environments.removePublicKey()`
+
+Removes a public SSH key from an environment. Clients will no longer be able to connect to the environment using the corresponding private key. If a key with the same content is not present, this will error with NOT_FOUND.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.environment` | `string` | Yes | Environment this key should be removed from, e.g. `users/me/environments/default`. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `users.environments.generateAccessToken()`
+
+Generates an access token for the user's environment.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.expireTime` | `string` | No | Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. |
+| `params.environment` | `string` | Yes | Required. The environment to generate the access token for. |
+| `params.ttl` | `string` | No | Desired lifetime duration of the access token. This value must be at most 24 hours. If a value is not specified, the token's lifetime will be set to a default value of 1 hour. |
+
+#### `users.environments.addPublicKey()`
+
+Adds a public SSH key to an environment, allowing clients with the corresponding private key to connect to that environment via SSH. If a key with the same content already exists, this will error with ALREADY_EXISTS.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.environment` | `string` | Yes | Environment this key should be added to, e.g. `users/me/environments/default`. |
 | `params.requestBody` | `object` | Yes | The request body. |
