@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Cloud Translation API (vers
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 17:03:50 GMT
-- **Last Modified:** Sun, 15 Nov 2026 17:03:50 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:17:01 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:17:01 GMT
 - **Created:** Sun, 20 Jul 2025 16:56:18 GMT
 
 
@@ -13,6 +13,18 @@ Auto-generated client library for using the **Google Cloud Translation API (vers
 ---
 
 ## API Reference
+
+### `languages`
+
+#### `languages.list()`
+
+Returns a list of supported languages for translation.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.model` | `string` | No | The model type for which supported languages should be returned. |
+| `params.target` | `string` | No | The language to use to return localized, human readable names of supported
+languages. |
 
 ### `translations`
 
@@ -22,19 +34,19 @@ Translates input text, returning translated text.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.q` | `string` | Yes | The input text to translate. Repeat this parameter to perform translation
-operations on multiple text inputs. |
+| `params.model` | `string` | No | The `model` type requested for this translation. Valid values are
+listed in public documentation. |
 | `params.format` | `string` | No | The format of the source text, in either HTML (default) or plain-text. A
 value of "html" indicates HTML and a value of "text" indicates plain-text. |
 | `params.target` | `string` | Yes | The language to use for translation of the input text, set to one of the
 language codes listed in Language Support. |
+| `params.cid` | `string` | No | The customization id for translate |
 | `params.source` | `string` | No | The language of the source text, set to one of the language codes listed in
 Language Support. If the source language is not specified, the API will
 attempt to identify the source language automatically and return it within
 the response. |
-| `params.cid` | `string` | No | The customization id for translate |
-| `params.model` | `string` | No | The `model` type requested for this translation. Valid values are
-listed in public documentation. |
+| `params.q` | `string` | Yes | The input text to translate. Repeat this parameter to perform translation
+operations on multiple text inputs. |
 
 #### `translations.translate()`
 
@@ -62,15 +74,3 @@ Detects the language of text within a request.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
-
-### `languages`
-
-#### `languages.list()`
-
-Returns a list of supported languages for translation.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.target` | `string` | No | The language to use to return localized, human readable names of supported
-languages. |
-| `params.model` | `string` | No | The model type for which supported languages should be returned. |
