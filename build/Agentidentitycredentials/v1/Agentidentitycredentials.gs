@@ -26,8 +26,8 @@ class Agentidentitycredentials {
     this.projects.locations.authProviders = {};
 
     this.projects.locations.authProviders.credentials = {};
-    this.projects.locations.authProviders.credentials.retrieve = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:retrieve', 'POST', apiParams, clientConfig);
     this.projects.locations.authProviders.credentials.finalize = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:finalize', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.credentials.retrieve = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+authProvider}/credentials:retrieve', 'POST', apiParams, clientConfig);
   }
 
 /**
