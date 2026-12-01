@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Workspace Marketplace API (
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:29:07 GMT
-- **Last Modified:** Sun, 31 May 2026 23:24:24 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:34:29 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:34:29 GMT
 - **Created:** Sun, 01 Feb 2026 00:23:31 GMT
 
 
@@ -13,17 +13,6 @@ Auto-generated client library for using the **Google Workspace Marketplace API (
 ---
 
 ## API Reference
-
-### `customerLicense`
-
-#### `customerLicense.get()`
-
-Gets the customer's licensing status to determine if they have access to a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api).
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.customerId` | `string` | Yes | The ID of the customer. |
-| `params.applicationId` | `string` | Yes | The ID of the application. |
 
 ### `userLicense`
 
@@ -33,5 +22,16 @@ Gets the user's licensing status to determine if they have permission to use a g
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.applicationId` | `string` | Yes | The ID of the application. |
 | `params.userId` | `string` | Yes | The ID of the user. |
+| `params.applicationId` | `string` | Yes | The ID of the application. |
+
+### `customerLicense`
+
+#### `customerLicense.get()`
+
+Gets the customer's licensing status to determine if they have access to a given app. For more information, see [Getting app installation and licensing details](https://developers.google.com/workspace/marketplace/example-calls-marketplace-api).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.applicationId` | `string` | Yes | The ID of the application. |
+| `params.customerId` | `string` | Yes | The ID of the customer. |
