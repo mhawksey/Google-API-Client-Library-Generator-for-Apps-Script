@@ -4,7 +4,7 @@ Auto-generated client library for using the **Google Keep API (version: v1)** in
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:29:06 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:35:46 GMT
 - **Last Modified:** Sun, 15 Nov 2026 16:29:06 GMT
 - **Created:** Sun, 20 Jul 2025 16:35:41 GMT
 
@@ -23,8 +23,8 @@ Lists notes. Every list call returns a page of results with `page_size` as the u
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.pageSize` | `integer` | No | The maximum number of results to return. |
-| `params.filter` | `string` | No | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the [Google AIP filtering spec](https://aip.dev/160). |
 | `params.pageToken` | `string` | No | The previous page's `next_page_token` field. |
+| `params.filter` | `string` | No | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the [Google AIP filtering spec](https://aip.dev/160). |
 
 #### `notes.delete()`
 
@@ -78,5 +78,5 @@ Gets an attachment. To download attachment media via REST requires the alt=media
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. The name of the attachment. |
 | `params.mimeType` | `string` | No | The IANA MIME type format requested. The requested MIME type must be one specified in the attachment.mime_type. Required when downloading attachment media and ignored otherwise. |
+| `params.name` | `string` | Yes | Required. The name of the attachment. |
