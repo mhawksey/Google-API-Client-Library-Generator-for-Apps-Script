@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Identity Toolkit API (versi
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:28:24 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:28:24 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:35:01 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:35:01 GMT
 - **Created:** Sun, 20 Jul 2025 16:35:23 GMT
 
 
@@ -15,43 +15,6 @@ Auto-generated client library for using the **Google Identity Toolkit API (versi
 ## API Reference
 
 ### `relyingparty`
-
-#### `relyingparty.getRecaptchaParam()`
-
-Get recaptcha secure param.
-
-
-#### `relyingparty.signupNewUser()`
-
-Signup new user.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `relyingparty.verifyAssertion()`
-
-Verifies the assertion returned by the IdP.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `relyingparty.uploadAccount()`
-
-Batch upload existing user accounts.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `relyingparty.sendVerificationCode()`
-
-Send SMS verification code.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `relyingparty.verifyPhoneNumber()`
 
@@ -69,6 +32,14 @@ Verifies the user entered password.
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
+#### `relyingparty.verifyAssertion()`
+
+Verifies the assertion returned by the IdP.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
 #### `relyingparty.deleteAccount()`
 
 Delete user account.
@@ -76,6 +47,11 @@ Delete user account.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.getPublicKeys()`
+
+Get token signing public key.
+
 
 #### `relyingparty.signOutUser()`
 
@@ -85,17 +61,9 @@ Sign out user.
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `relyingparty.getOobConfirmationCode()`
+#### `relyingparty.downloadAccount()`
 
-Get a code for user action confirmation.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `relyingparty.setProjectConfig()`
-
-Set project configuration.
+Batch download user accounts.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -109,14 +77,6 @@ Reset password for a user.
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `relyingparty.getAccountInfo()`
-
-Returns the account info.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `relyingparty.createAuthUri()`
 
 Creates the URI used by the IdP to authenticate the user.
@@ -125,22 +85,41 @@ Creates the URI used by the IdP to authenticate the user.
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `relyingparty.getPublicKeys()`
+#### `relyingparty.signupNewUser()`
 
-Get token signing public key.
-
-
-#### `relyingparty.downloadAccount()`
-
-Batch download user accounts.
+Signup new user.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `relyingparty.verifyCustomToken()`
+#### `relyingparty.uploadAccount()`
 
-Verifies the developer asserted ID token.
+Batch upload existing user accounts.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.getOobConfirmationCode()`
+
+Get a code for user action confirmation.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.emailLinkSignin()`
+
+Reset password for a user.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.getAccountInfo()`
+
+Returns the account info.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -160,13 +139,33 @@ Get project configuration.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.delegatedProjectNumber` | `string` | No | Delegated GCP project number of the request. |
 | `params.projectNumber` | `string` | No | GCP project number of the request. |
+| `params.delegatedProjectNumber` | `string` | No | Delegated GCP project number of the request. |
 
-#### `relyingparty.emailLinkSignin()`
+#### `relyingparty.sendVerificationCode()`
 
-Reset password for a user.
+Send SMS verification code.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.verifyCustomToken()`
+
+Verifies the developer asserted ID token.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.setProjectConfig()`
+
+Set project configuration.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `relyingparty.getRecaptchaParam()`
+
+Get recaptcha secure param.
