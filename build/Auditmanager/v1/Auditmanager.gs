@@ -19,52 +19,29 @@ class Auditmanager {
     this._servicePath = '';
 
 
-    this.organizations = {};
-
-    this.organizations.locations = {};
-    this.organizations.locations.enrollResource = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}:enrollResource', 'POST', apiParams, clientConfig);
-
-    this.organizations.locations.auditSchedules = {};
-    this.organizations.locations.auditSchedules.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'GET', apiParams, clientConfig);
-    this.organizations.locations.auditSchedules.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.organizations.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-    this.organizations.locations.auditSchedules.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'POST', apiParams, clientConfig);
-
-    this.organizations.locations.standards = {};
-
-    this.organizations.locations.standards.controls = {};
-    this.organizations.locations.standards.controls.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/controls', 'GET', apiParams, clientConfig);
-
-    this.organizations.locations.auditScopeReports = {};
-    this.organizations.locations.auditScopeReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditScopeReports:generate', 'POST', apiParams, clientConfig);
-
-    this.organizations.locations.auditReports = {};
-    this.organizations.locations.auditReports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditReports', 'GET', apiParams, clientConfig);
-    this.organizations.locations.auditReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditReports:generate', 'POST', apiParams, clientConfig);
-    this.organizations.locations.auditReports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    this.organizations.locations.operations = {};
-    this.organizations.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.organizations.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
-    this.organizations.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/operations', 'GET', apiParams, clientConfig);
-    this.organizations.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:cancel', 'POST', apiParams, clientConfig);
-
-    this.organizations.locations.resourceEnrollmentStatuses = {};
-    this.organizations.locations.resourceEnrollmentStatuses.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.organizations.locations.resourceEnrollmentStatuses.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/resourceEnrollmentStatuses', 'GET', apiParams, clientConfig);
-
-    this.organizations.locations.operationDetails = {};
-    this.organizations.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    this.organizations.locations.operationIds = {};
-    this.organizations.locations.operationIds.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
     this.projects = {};
 
     this.projects.locations = {};
     this.projects.locations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.projects.locations.enrollResource = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}:enrollResource', 'POST', apiParams, clientConfig);
     this.projects.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/locations', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.operations = {};
+    this.projects.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/operations', 'GET', apiParams, clientConfig);
+    this.projects.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:cancel', 'POST', apiParams, clientConfig);
+    this.projects.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.operationIds = {};
+    this.projects.locations.operationIds.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.auditReports = {};
+    this.projects.locations.auditReports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.auditReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditReports:generate', 'POST', apiParams, clientConfig);
+    this.projects.locations.auditReports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditReports', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.operationDetails = {};
+    this.projects.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     this.projects.locations.resourceEnrollmentStatuses = {};
     this.projects.locations.resourceEnrollmentStatuses.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
@@ -74,31 +51,54 @@ class Auditmanager {
     this.projects.locations.standards.controls = {};
     this.projects.locations.standards.controls.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/controls', 'GET', apiParams, clientConfig);
 
+    this.projects.locations.auditSchedules = {};
+    this.projects.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+    this.projects.locations.auditSchedules.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'GET', apiParams, clientConfig);
+    this.projects.locations.auditSchedules.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.auditSchedules.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'POST', apiParams, clientConfig);
+
     this.projects.locations.auditScopeReports = {};
     this.projects.locations.auditScopeReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditScopeReports:generate', 'POST', apiParams, clientConfig);
 
-    this.projects.locations.operationIds = {};
-    this.projects.locations.operationIds.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations = {};
 
-    this.projects.locations.operationDetails = {};
-    this.projects.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations.locations = {};
+    this.organizations.locations.enrollResource = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}:enrollResource', 'POST', apiParams, clientConfig);
 
-    this.projects.locations.auditSchedules = {};
-    this.projects.locations.auditSchedules.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-    this.projects.locations.auditSchedules.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'POST', apiParams, clientConfig);
-    this.projects.locations.auditSchedules.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'GET', apiParams, clientConfig);
+    this.organizations.locations.resourceEnrollmentStatuses = {};
+    this.organizations.locations.resourceEnrollmentStatuses.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations.locations.resourceEnrollmentStatuses.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/resourceEnrollmentStatuses', 'GET', apiParams, clientConfig);
 
-    this.projects.locations.auditReports = {};
-    this.projects.locations.auditReports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditReports', 'GET', apiParams, clientConfig);
-    this.projects.locations.auditReports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.auditReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditReports:generate', 'POST', apiParams, clientConfig);
+    this.organizations.locations.auditReports = {};
+    this.organizations.locations.auditReports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations.locations.auditReports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditReports', 'GET', apiParams, clientConfig);
+    this.organizations.locations.auditReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditReports:generate', 'POST', apiParams, clientConfig);
 
-    this.projects.locations.operations = {};
-    this.projects.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:cancel', 'POST', apiParams, clientConfig);
-    this.projects.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/operations', 'GET', apiParams, clientConfig);
-    this.projects.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
-    this.projects.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations.locations.auditScopeReports = {};
+    this.organizations.locations.auditScopeReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditScopeReports:generate', 'POST', apiParams, clientConfig);
+
+    this.organizations.locations.operationDetails = {};
+    this.organizations.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.organizations.locations.operations = {};
+    this.organizations.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:cancel', 'POST', apiParams, clientConfig);
+    this.organizations.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/operations', 'GET', apiParams, clientConfig);
+    this.organizations.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
+    this.organizations.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.organizations.locations.standards = {};
+
+    this.organizations.locations.standards.controls = {};
+    this.organizations.locations.standards.controls.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/controls', 'GET', apiParams, clientConfig);
+
+    this.organizations.locations.operationIds = {};
+    this.organizations.locations.operationIds.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.organizations.locations.auditSchedules = {};
+    this.organizations.locations.auditSchedules.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'POST', apiParams, clientConfig);
+    this.organizations.locations.auditSchedules.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'GET', apiParams, clientConfig);
+    this.organizations.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+    this.organizations.locations.auditSchedules.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     this.folders = {};
 
@@ -110,17 +110,21 @@ class Auditmanager {
     this.folders.locations.auditReports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditReports', 'GET', apiParams, clientConfig);
     this.folders.locations.auditReports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
+    this.folders.locations.operationDetails = {};
+    this.folders.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.folders.locations.resourceEnrollmentStatuses = {};
+    this.folders.locations.resourceEnrollmentStatuses.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/resourceEnrollmentStatuses', 'GET', apiParams, clientConfig);
+    this.folders.locations.resourceEnrollmentStatuses.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
     this.folders.locations.auditScopeReports = {};
     this.folders.locations.auditScopeReports.generate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+scope}/auditScopeReports:generate', 'POST', apiParams, clientConfig);
 
     this.folders.locations.auditSchedules = {};
+    this.folders.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
     this.folders.locations.auditSchedules.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'POST', apiParams, clientConfig);
     this.folders.locations.auditSchedules.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.folders.locations.auditSchedules.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/auditSchedules', 'GET', apiParams, clientConfig);
-    this.folders.locations.auditSchedules.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-
-    this.folders.locations.operationDetails = {};
-    this.folders.locations.operationDetails.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     this.folders.locations.standards = {};
 
@@ -129,10 +133,6 @@ class Auditmanager {
 
     this.folders.locations.operationIds = {};
     this.folders.locations.operationIds.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    this.folders.locations.resourceEnrollmentStatuses = {};
-    this.folders.locations.resourceEnrollmentStatuses.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.folders.locations.resourceEnrollmentStatuses.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/resourceEnrollmentStatuses', 'GET', apiParams, clientConfig);
   }
 
 /**
