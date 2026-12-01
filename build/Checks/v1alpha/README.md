@@ -4,8 +4,8 @@ Auto-generated client library for using the **Checks API (version: v1alpha)** in
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:38:20 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:38:20 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:51:48 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:51:48 GMT
 - **Created:** Sun, 20 Jul 2025 16:15:07 GMT
 
 
@@ -25,9 +25,29 @@ Analyzes the uploaded app bundle and returns a google.longrunning.Operation cont
 | `params.parent` | `string` | Yes | Required. Resource name of the app. Example: `accounts/123/apps/456` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
+### `aisafety`
+
+#### `aisafety.classifyContent()`
+
+Analyze a piece of content with the provided set of policies.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
 ### `accounts`
 
 ### `accounts.apps`
+
+#### `accounts.apps.list()`
+
+Lists the apps under the given account.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageSize` | `integer` | No | Optional. The maximum number of results to return. The server may further constrain the maximum number of results returned in a single page. If unspecified, the server will decide the number of results to be returned. |
+| `params.parent` | `string` | Yes | Required. The parent account. Example: `accounts/123` |
+| `params.pageToken` | `string` | No | Optional. A page token received from a previous `ListApps` call. Provide this to retrieve the subsequent page. |
 
 #### `accounts.apps.get()`
 
@@ -37,46 +57,7 @@ Gets an app.
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. Resource name of the app. Example: `accounts/123/apps/456` |
 
-#### `accounts.apps.list()`
-
-Lists the apps under the given account.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.pageToken` | `string` | No | Optional. A page token received from a previous `ListApps` call. Provide this to retrieve the subsequent page. |
-| `params.pageSize` | `integer` | No | Optional. The maximum number of results to return. The server may further constrain the maximum number of results returned in a single page. If unspecified, the server will decide the number of results to be returned. |
-| `params.parent` | `string` | Yes | Required. The parent account. Example: `accounts/123` |
-
 ### `accounts.apps.operations`
-
-#### `accounts.apps.operations.wait()`
-
-Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource to wait on. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `accounts.apps.operations.list()`
-
-Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.pageSize` | `integer` | No | The standard list page size. |
-| `params.pageToken` | `string` | No | The standard list page token. |
-| `params.name` | `string` | Yes | The name of the operation's parent resource. |
-| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
-| `params.filter` | `string` | No | The standard list filter. |
-
-#### `accounts.apps.operations.delete()`
-
-Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource to be deleted. |
 
 #### `accounts.apps.operations.cancel()`
 
@@ -95,6 +76,35 @@ Gets the latest state of a long-running operation. Clients can use this method t
 |---|---|---|---|
 | `params.name` | `string` | Yes | The name of the operation resource. |
 
+#### `accounts.apps.operations.delete()`
+
+Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource to be deleted. |
+
+#### `accounts.apps.operations.list()`
+
+Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation's parent resource. |
+| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
+| `params.pageSize` | `integer` | No | The standard list page size. |
+| `params.pageToken` | `string` | No | The standard list page token. |
+| `params.filter` | `string` | No | The standard list filter. |
+
+#### `accounts.apps.operations.wait()`
+
+Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource to wait on. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
 ### `accounts.apps.reports`
 
 #### `accounts.apps.reports.get()`
@@ -103,8 +113,8 @@ Gets a report. By default, only the name and results_uri fields are returned. Yo
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.checksFilter` | `string` | No | Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within the report. Only checks that match the filter string are included in the response. Example: `state = FAILED` |
 | `params.name` | `string` | Yes | Required. Resource name of the report. Example: `accounts/123/apps/456/reports/789` |
+| `params.checksFilter` | `string` | No | Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within the report. Only checks that match the filter string are included in the response. Example: `state = FAILED` |
 
 #### `accounts.apps.reports.list()`
 
@@ -112,11 +122,11 @@ Lists reports for the specified app. By default, only the name and results_uri f
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes | Required. Resource name of the app. Example: `accounts/123/apps/456` |
-| `params.pageToken` | `string` | No | Optional. A page token received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. |
-| `params.pageSize` | `integer` | No | Optional. The maximum number of reports to return. If unspecified, at most 10 reports will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
 | `params.checksFilter` | `string` | No | Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter checks within reports. Only checks that match the filter string are included in the response. Example: `state = FAILED` |
+| `params.pageToken` | `string` | No | Optional. A page token received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. |
 | `params.filter` | `string` | No | Optional. An [AIP-160](https://google.aip.dev/160) filter string to filter reports. Example: `appBundle.releaseType = PRE_RELEASE` |
+| `params.pageSize` | `integer` | No | Optional. The maximum number of reports to return. If unspecified, at most 10 reports will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
+| `params.parent` | `string` | Yes | Required. Resource name of the app. Example: `accounts/123/apps/456` |
 
 ### `accounts.repos`
 
@@ -158,14 +168,4 @@ Uploads the results of local Code Compliance analysis and generates a scan of pr
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. Resource name of the repo. Example: `accounts/123/repos/456` |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-### `aisafety`
-
-#### `aisafety.classifyContent()`
-
-Analyze a piece of content with the provided set of policies.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
