@@ -4,7 +4,7 @@ Auto-generated client library for using the **Groups Migration API (version: v1)
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:21:35 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:27:39 GMT
 - **Last Modified:** Fri, 01 May 2026 00:03:52 GMT
 - **Created:** Sun, 20 Jul 2025 16:34:47 GMT
 
