@@ -4,7 +4,7 @@ Auto-generated client library for using the **Google Slides API (version: v1)** 
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 17:00:23 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:08:05 GMT
 - **Last Modified:** Sun, 15 Nov 2026 17:00:23 GMT
 - **Created:** Sun, 20 Jul 2025 16:54:43 GMT
 
@@ -50,9 +50,9 @@ Generates a thumbnail of the latest version of the specified page in the present
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
+| `params.thumbnailProperties.thumbnailSize` | `string` | No | The optional thumbnail image size. If you don't specify the size, the server chooses a default size of the image. |
 | `params.presentationId` | `string` | Yes | The ID of the presentation to retrieve. |
 | `params.pageObjectId` | `string` | Yes | The object ID of the page whose thumbnail to retrieve. |
-| `params.thumbnailProperties.thumbnailSize` | `string` | No | The optional thumbnail image size. If you don't specify the size, the server chooses a default size of the image. |
 | `params.thumbnailProperties.mimeType` | `string` | No | The optional mime type of the thumbnail image. If you don't specify the mime type, the mime type defaults to PNG. |
 
 #### `presentations.pages.get()`
