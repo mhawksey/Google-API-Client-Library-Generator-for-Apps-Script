@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud Memorystore for Memcached AP
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:30:42 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:30:42 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:37:49 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:37:49 GMT
 - **Created:** Sun, 20 Jul 2025 16:42:25 GMT
 
 
@@ -18,14 +18,6 @@ Auto-generated client library for using the **Cloud Memorystore for Memcached AP
 
 ### `projects.locations`
 
-#### `projects.locations.get()`
-
-Gets information about a location.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Resource name for the location. |
-
 #### `projects.locations.list()`
 
 Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field:
@@ -36,22 +28,21 @@ Lists information about the supported locations for this service. This method li
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.extraLocationTypes` | `string` | No | Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. |
-| `params.name` | `string` | Yes | The resource that owns the locations collection, if applicable. |
 | `params.pageSize` | `integer` | No | The maximum number of results to return. If not set, the service selects a default. |
-| `params.pageToken` | `string` | No | A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. |
 | `params.filter` | `string` | No | A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). |
+| `params.name` | `string` | Yes | The resource that owns the locations collection, if applicable. |
+| `params.extraLocationTypes` | `string` | No | Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. |
+| `params.pageToken` | `string` | No | A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. |
 
-### `projects.locations.operations`
+#### `projects.locations.get()`
 
-#### `projects.locations.operations.cancel()`
-
-Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.
+Gets information about a location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource to be cancelled. |
-| `params.requestBody` | `object` | Yes | The request body. |
+| `params.name` | `string` | Yes | Resource name for the location. |
+
+### `projects.locations.operations`
 
 #### `projects.locations.operations.get()`
 
@@ -69,31 +60,37 @@ Deletes a long-running operation. This method indicates that the client is no lo
 |---|---|---|---|
 | `params.name` | `string` | Yes | The name of the operation resource to be deleted. |
 
+#### `projects.locations.operations.cancel()`
+
+Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource to be cancelled. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
 #### `projects.locations.operations.list()`
 
 Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | The standard list page size. |
 | `params.pageToken` | `string` | No | The standard list page token. |
-| `params.name` | `string` | Yes | The name of the operation's parent resource. |
-| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
 | `params.filter` | `string` | No | The standard list filter. |
+| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
+| `params.pageSize` | `integer` | No | The standard list page size. |
+| `params.name` | `string` | Yes | The name of the operation's parent resource. |
 
 ### `projects.locations.instances`
 
-#### `projects.locations.instances.list()`
+#### `projects.locations.instances.setTags()`
 
-Lists Instances in a given location.
+Updates tags directly bound to a GCP resource.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. |
-| `params.pageToken` | `string` | No | The `next_page_token` value returned from a previous List request, if any. |
-| `params.filter` | `string` | No | List filter. For example, exclude all Memcached instances with name as my-instance by specifying `"name != my-instance"`. |
-| `params.orderBy` | `string` | No | Sort results. Supported values are "name", "name desc" or "" (unsorted). |
-| `params.parent` | `string` | Yes | Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region |
+| `params.name` | `string` | Yes | Required. The full resource name of the service resource. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.locations.instances.create()`
 
@@ -101,17 +98,36 @@ Creates a new Instance in a given location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region |
 | `params.instanceId` | `string` | No | Required. The logical name of the Memcached instance in the user project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter. * Must be unique within the user project / location. If any of the above are not met, the API raises an invalid argument error. |
+| `params.parent` | `string` | Yes | Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.instances.get()`
+#### `projects.locations.instances.getTags()`
 
-Gets details of a single Instance.
+Returns tags directly bound to a GCP resource.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. Memcached instance resource name in the format: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region |
+| `params.name` | `string` | Yes | Required. The full resource name of the service resource. |
+
+#### `projects.locations.instances.rescheduleMaintenance()`
+
+Reschedules upcoming maintenance event.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.instance` | `string` | Yes | Required. Memcache instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.instances.patch()`
+
+Updates an existing Instance in a given project and location.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.updateMask` | `string` | No | Required. Mask of fields to update. * `displayName` |
+| `params.name` | `string` | Yes | Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.locations.instances.delete()`
 
@@ -121,24 +137,13 @@ Deletes a single Instance.
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. Memcached instance resource name in the format: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region |
 
-#### `projects.locations.instances.patch()`
+#### `projects.locations.instances.get()`
 
-Updates an existing Instance in a given project and location.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. |
-| `params.updateMask` | `string` | No | Required. Mask of fields to update. * `displayName` |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.instances.applyParameters()`
-
-`ApplyParameters` restarts the set of specified nodes in order to update them to the current set of parameters for the Memcached Instance.
+Gets details of a single Instance.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. Resource name of the Memcached instance for which parameter group updates should be applied. |
-| `params.requestBody` | `object` | Yes | The request body. |
+| `params.name` | `string` | Yes | Required. Memcached instance resource name in the format: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region |
 
 #### `projects.locations.instances.upgrade()`
 
@@ -158,28 +163,23 @@ Updates the defined Memcached parameters for an existing instance. This method o
 | `params.name` | `string` | Yes | Required. Resource name of the Memcached instance for which the parameters should be updated. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.instances.rescheduleMaintenance()`
+#### `projects.locations.instances.list()`
 
-Reschedules upcoming maintenance event.
+Lists Instances in a given location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.instance` | `string` | Yes | Required. Memcache instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. |
+| `params.parent` | `string` | Yes | Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region |
+| `params.pageSize` | `integer` | No | The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. |
+| `params.orderBy` | `string` | No | Sort results. Supported values are "name", "name desc" or "" (unsorted). |
+| `params.filter` | `string` | No | List filter. For example, exclude all Memcached instances with name as my-instance by specifying `"name != my-instance"`. |
+| `params.pageToken` | `string` | No | The `next_page_token` value returned from a previous List request, if any. |
+
+#### `projects.locations.instances.applyParameters()`
+
+`ApplyParameters` restarts the set of specified nodes in order to update them to the current set of parameters for the Memcached Instance.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. Resource name of the Memcached instance for which parameter group updates should be applied. |
 | `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.instances.setTags()`
-
-Updates tags directly bound to a GCP resource.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The full resource name of the service resource. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.instances.getTags()`
-
-Returns tags directly bound to a GCP resource.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The full resource name of the service resource. |
