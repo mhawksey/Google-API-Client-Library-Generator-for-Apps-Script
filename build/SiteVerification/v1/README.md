@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Site Verification API (vers
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 17:00:14 GMT
-- **Last Modified:** Sun, 15 Nov 2026 17:00:14 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:08:01 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:08:01 GMT
 - **Created:** Sun, 20 Jul 2025 16:54:40 GMT
 
 
@@ -16,13 +16,31 @@ Auto-generated client library for using the **Google Site Verification API (vers
 
 ### `webResource`
 
-#### `webResource.delete()`
+#### `webResource.update()`
 
-Relinquish ownership of a website or domain.
+Modify the list of owners for your website or domain.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.id` | `string` | Yes | The id of a verified site or domain. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `webResource.getToken()`
+
+Get a verification token for placing on a website or domain.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `webResource.patch()`
+
+Modify the list of owners for your website or domain. This method supports patch semantics.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.id` | `string` | Yes | The id of a verified site or domain. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `webResource.insert()`
 
@@ -38,14 +56,13 @@ Attempt verification of a website or domain.
 Get the list of your verified websites and domains.
 
 
-#### `webResource.update()`
+#### `webResource.delete()`
 
-Modify the list of owners for your website or domain.
+Relinquish ownership of a website or domain.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.id` | `string` | Yes | The id of a verified site or domain. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `webResource.get()`
 
@@ -54,20 +71,3 @@ Get the most current data for a website or domain.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.id` | `string` | Yes | The id of a verified site or domain. |
-
-#### `webResource.patch()`
-
-Modify the list of owners for your website or domain. This method supports patch semantics.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.id` | `string` | Yes | The id of a verified site or domain. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `webResource.getToken()`
-
-Get a verification token for placing on a website or domain.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
