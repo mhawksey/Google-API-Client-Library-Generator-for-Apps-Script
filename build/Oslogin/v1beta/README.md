@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud OS Login API (version: v1bet
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:41:01 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:41:01 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:49:23 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:49:23 GMT
 - **Created:** Sun, 20 Jul 2025 16:44:51 GMT
 
 
@@ -14,19 +14,20 @@ Auto-generated client library for using the **Cloud OS Login API (version: v1bet
 
 ## API Reference
 
-### `users`
+### `projects`
 
-#### `users.importSshPublicKey()`
+### `projects.locations`
 
-Adds an SSH public key and returns the profile information. Default POSIX account information is set when no username and UID exist as part of the login profile.
+#### `projects.locations.signSshPublicKey()`
+
+Signs an SSH public key for a user to authenticate to a virtual machine on Google Compute Engine.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.regions` | `string` | No | Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. |
-| `params.view` | `string` | No | The view configures whether to retrieve security keys information. |
-| `params.parent` | `string` | Yes | The unique ID for the user in format `users/{user}`. |
-| `params.projectId` | `string` | No | The project ID of the Google Cloud Platform project. |
+| `params.parent` | `string` | Yes | Required. The parent for the signing request. Format: projects/{project}/locations/{location} |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+### `users`
 
 #### `users.getLoginProfile()`
 
@@ -34,10 +35,22 @@ Retrieves the profile information used for logging in to a virtual machine on Go
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.systemId` | `string` | No | Optional. A system ID for filtering the results of the request. |
 | `params.name` | `string` | Yes | Required. The unique ID for the user in format `users/{user}`. |
-| `params.projectId` | `string` | No | Required. The project ID of the Google Cloud Platform project. |
+| `params.systemId` | `string` | No | Optional. A system ID for filtering the results of the request. |
 | `params.view` | `string` | No | The view configures whether to retrieve security keys information. |
+| `params.projectId` | `string` | No | Required. The project ID of the Google Cloud Platform project. |
+
+#### `users.importSshPublicKey()`
+
+Adds an SSH public key and returns the profile information. Default POSIX account information is set when no username and UID exist as part of the login profile.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.parent` | `string` | Yes | The unique ID for the user in format `users/{user}`. |
+| `params.regions` | `string` | No | Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. |
+| `params.view` | `string` | No | The view configures whether to retrieve security keys information. |
+| `params.projectId` | `string` | No | The project ID of the Google Cloud Platform project. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `users.sshPublicKeys`
 
@@ -48,16 +61,6 @@ Retrieves an SSH public key.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The fingerprint of the public key to retrieve. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. |
-
-#### `users.sshPublicKeys.patch()`
-
-Updates an SSH public key and returns the profile information. This method supports patch semantics.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.updateMask` | `string` | No | Mask to control which fields get updated. Updates all if not present. |
-| `params.name` | `string` | Yes | Required. The fingerprint of the public key to update. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `users.sshPublicKeys.create()`
 
@@ -75,6 +78,16 @@ Deletes an SSH public key.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The fingerprint of the public key to update. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. |
+
+#### `users.sshPublicKeys.patch()`
+
+Updates an SSH public key and returns the profile information. This method supports patch semantics.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The fingerprint of the public key to update. Public keys are identified by their SHA-256 fingerprint. The fingerprint of the public key is in format `users/{user}/sshPublicKeys/{fingerprint}`. |
+| `params.updateMask` | `string` | No | Mask to control which fields get updated. Updates all if not present. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `users.projects`
 
@@ -115,17 +128,4 @@ Signs an SSH public key for a user to authenticate to an instance.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The parent project and region for the signing request. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-### `projects`
-
-### `projects.locations`
-
-#### `projects.locations.signSshPublicKey()`
-
-Signs an SSH public key for a user to authenticate to a virtual machine on Google Compute Engine.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The parent for the signing request. Format: projects/{project}/locations/{location} |
 | `params.requestBody` | `object` | Yes | The request body. |
