@@ -4,8 +4,8 @@ Auto-generated client library for using the **Application Integration API (versi
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:28:45 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:28:45 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:35:24 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:35:24 GMT
 - **Created:** Sun, 15 Nov 2026 16:28:45 GMT
 
 
@@ -29,30 +29,29 @@ Generates an integration skeleton based on a natural language prompt.
 
 ### `projects.locations.integrations`
 
-#### `projects.locations.integrations.recommendTasks()`
+#### `projects.locations.integrations.generateIntegrationBranch()`
 
-Recommends tasks to replace a selected task.
+Generates an integration branch.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.integrations.schedule()`
+#### `projects.locations.integrations.execute()`
 
-Schedules an integration for execution.
+Executes integrations synchronously. The response is not returned until the requested execution is either fulfilled or experienced an error. Only one integration can be executed. Request format URL: https://integrations.googleapis.com/v2/projects/$PROJECT/locations/$LOCATION/integrations/$INTEGRATION_NAME:execute Request payload: (the entire payload is optional unless input variables need to be set.) {"variable1": "hello world", "variable2": 1, "variable3": {"my_json_key": "my json string value" }
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The integration resource name. |
+| `params.triggerId` | `string` | No | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. |
 | `params.requestId` | `string` | No | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. |
-| `params.scheduleTime` | `string` | No | Optional. The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. |
-| `params.triggerId` | `string` | No | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.integrations.generateIntegrationBranch()`
+#### `projects.locations.integrations.recommendTasks()`
 
-Generates an integration branch.
+Recommends tasks to replace a selected task.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -68,15 +67,16 @@ Generates Javascript code for data mapping.
 | `params.parent` | `string` | Yes | Required. Format: `projects/{project}/locations/{location}/integrations/{integration}` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.locations.integrations.execute()`
+#### `projects.locations.integrations.schedule()`
 
-Executes integrations synchronously. The response is not returned until the requested execution is either fulfilled or experienced an error. Only one integration can be executed. Request format URL: https://integrations.googleapis.com/v2/projects/$PROJECT/locations/$LOCATION/integrations/$INTEGRATION_NAME:execute Request payload: (the entire payload is optional unless input variables need to be set.) {"variable1": "hello world", "variable2": 1, "variable3": {"my_json_key": "my json string value" }
+Schedules an integration for execution.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.triggerId` | `string` | No | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. |
-| `params.parent` | `string` | Yes | Required. The integration resource name. |
+| `params.triggerId` | `string` | No | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked |
 | `params.requestId` | `string` | No | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. |
+| `params.parent` | `string` | Yes | Required. The integration resource name. |
+| `params.scheduleTime` | `string` | No | Optional. The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.locations.integrations.generateIntegrationDocument()`
@@ -96,11 +96,11 @@ Lists the results of all the integration executions. The response includes the s
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.filter` | `string` | No | Optional. Standard filter field, we support filtering on following fields: integration_name: the name of the integration. create_time: the execution created time. update_time: the execution last update time. state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. All fields support for EQUALS, in additional: create_time and update_time support for LESS_THAN, GREATER_THAN Also supports operators like AND, OR, NOT For example: trigger_id=\"id1\" AND integration_name=\"testIntegration\" |
-| `params.pageSize` | `integer` | No | Optional. The size of entries in the response. |
-| `params.parent` | `string` | Yes | Required. parent resource name of integration execution. |
 | `params.readMask` | `string` | No | Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in execution info will be filled and returned. |
+| `params.parent` | `string` | Yes | Required. parent resource name of integration execution. |
 | `params.pageToken` | `string` | No | Optional. The token returned in the previous response. |
+| `params.pageSize` | `integer` | No | Optional. The size of entries in the response. |
+| `params.filter` | `string` | No | Optional. Standard filter field, we support filtering on following fields: integration_name: the name of the integration. create_time: the execution created time. update_time: the execution last update time. state: the state of the executions. execution_id: the id of the execution. trigger_id: the id of the trigger. All fields support for EQUALS, in additional: create_time and update_time support for LESS_THAN, GREATER_THAN Also supports operators like AND, OR, NOT For example: trigger_id=\"id1\" AND integration_name=\"testIntegration\" |
 
 #### `projects.locations.integrations.executions.troubleshoot()`
 
