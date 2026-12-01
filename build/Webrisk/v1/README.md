@@ -4,8 +4,8 @@ Auto-generated client library for using the **Web Risk API (version: v1)** in Go
 
 ## Metadata
 
-- **Last Checked:** Wed, 01 Jul 2026 00:34:14 GMT
-- **Last Modified:** Wed, 01 Jul 2026 00:34:14 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:19:59 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:19:59 GMT
 - **Created:** Sun, 20 Jul 2025 17:03:00 GMT
 
 
@@ -22,11 +22,11 @@ Gets the most recent threat list diffs. These diffs should be applied to a local
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.constraints.maxDiffEntries` | `integer` | No | The maximum size in number of entries. The diff will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no diff size limit is set. |
 | `params.threatType` | `string` | No | Required. The threat list to update. Only a single ThreatType should be specified per request. If you want to handle multiple ThreatTypes, you must make one request per ThreatType. |
+| `params.constraints.maxDatabaseEntries` | `integer` | No | Sets the maximum number of entries that the client is willing to have in the local database. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. |
 | `params.constraints.supportedCompressions` | `string` | No | The compression types supported by the client. |
 | `params.versionToken` | `string` | No | The current version token of the client for the requested list (the client version that was received from the last successful diff). If the client does not have a version token (this is the first time calling ComputeThreatListDiff), this may be left empty and a full database snapshot will be returned. |
-| `params.constraints.maxDatabaseEntries` | `integer` | No | Sets the maximum number of entries that the client is willing to have in the local database. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. |
+| `params.constraints.maxDiffEntries` | `integer` | No | The maximum size in number of entries. The diff will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no diff size limit is set. |
 
 ### `hashes`
 
@@ -36,12 +36,20 @@ Gets the full hashes that match the requested hash prefix. This is used after a 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.threatTypes` | `string` | No | Required. The ThreatLists to search in. Multiple ThreatLists may be specified. |
 | `params.hashPrefix` | `string` | No | A hash prefix, consisting of the most significant 4-32 bytes of a SHA256 hash. For JSON requests, this field is base64-encoded. Note that if this parameter is provided by a URI, it must be encoded using the web safe base64 variant (RFC 4648). |
+| `params.threatTypes` | `string` | No | Required. The ThreatLists to search in. Multiple ThreatLists may be specified. |
 
 ### `projects`
 
 ### `projects.operations`
+
+#### `projects.operations.get()`
+
+Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The name of the operation resource. |
 
 #### `projects.operations.cancel()`
 
@@ -51,14 +59,6 @@ Starts asynchronous cancellation on a long-running operation. The server makes a
 |---|---|---|---|
 | `params.name` | `string` | Yes | The name of the operation resource to be cancelled. |
 | `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.operations.get()`
-
-Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | The name of the operation resource. |
 
 #### `projects.operations.delete()`
 
@@ -74,11 +74,11 @@ Lists operations that match the specified filter in the request. If the server d
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | The standard list page size. |
-| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
 | `params.filter` | `string` | No | The standard list filter. |
-| `params.name` | `string` | Yes | The name of the operation's parent resource. |
+| `params.returnPartialSuccess` | `boolean` | No | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. |
+| `params.pageSize` | `integer` | No | The standard list page size. |
 | `params.pageToken` | `string` | No | The standard list page token. |
+| `params.name` | `string` | Yes | The name of the operation's parent resource. |
 
 ### `projects.submissions`
 
