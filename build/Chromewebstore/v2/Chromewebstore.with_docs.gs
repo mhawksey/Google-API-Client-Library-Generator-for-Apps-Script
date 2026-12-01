@@ -24,26 +24,14 @@ class Chromewebstore {
     this.publishers.items = {};
 
     /**
-     * Rolls back an item's published CRX package to a specified previously published CRX package and publishes it to all users.
+     * Fetch the status of an item.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Name of the item to rollback in the form `publishers/{publisherId}/items/{itemId}`
-     * @param {object} apiParams.requestBody - The request body.
+     * @param {string} apiParams.name - (Required) Required. Name of the item to retrieve the status of in the form `publishers/{publisherId}/items/{itemId}`
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.publishers.items.rollback = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:rollback', 'POST', apiParams, clientConfig);
-
-    /**
-     * Set a higher target deploy percentage for the item's published revision. This will be updated without the item being submitted for review. This is only available to items with over 10,000 seven-day active users.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Name of the item to update the published revision of in the form `publishers/{publisherId}/items/{itemId}`
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.publishers.items.setPublishedDeployPercentage = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:setPublishedDeployPercentage', 'POST', apiParams, clientConfig);
+    this.publishers.items.fetchStatus = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:fetchStatus', 'GET', apiParams, clientConfig);
 
     /**
      * Submit the item to be published in the store. The item will be submitted for review unless `skip_review` is set to true, or the item is staged from a previous submission with `publish_type` set to `STAGED_PUBLISH`.
@@ -57,25 +45,29 @@ class Chromewebstore {
     this.publishers.items.publish = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:publish', 'POST', apiParams, clientConfig);
 
     /**
-     * Cancel the current active submission of an item if present. This can be used to cancel the review of a pending submission.
+     * Set a higher target deploy percentage for the item's published revision. This will be updated without the item being submitted for review. This is only available to items with over 10,000 seven-day active users.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Name of the item to cancel the submission of in the form `publishers/{publisherId}/items/{itemId}`
+     * @param {string} apiParams.name - (Required) Required. Name of the item to update the published revision of in the form `publishers/{publisherId}/items/{itemId}`
      * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.publishers.items.cancelSubmission = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:cancelSubmission', 'POST', apiParams, clientConfig);
+    this.publishers.items.setPublishedDeployPercentage = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:setPublishedDeployPercentage', 'POST', apiParams, clientConfig);
 
     /**
-     * Fetch the status of an item.
+     * Fetch user reviews for an item.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Name of the item to retrieve the status of in the form `publishers/{publisherId}/items/{itemId}`
+     * @param {string} apiParams.filter - Optional. A filter to apply to the reviews. Only equality comparison on rating is supported, e.g. `rating = 5`.
+     * @param {string} apiParams.name - (Required) Required. The item resource name whose reviews are being fetched. Format: publishers/{publisher_id}/items/{item_id}
+     * @param {string} apiParams.orderBy - Optional. An optional comma-separated list of fields by which to sort the results. The default sort order is ascending (`asc`). Supported fields are: - `rating`: Supported orders are `asc` (default) and `desc`. - `create_time`: Only `desc` (most recent first) is supported; `desc` must be explicitly specified since the default is `asc`. Example: `rating desc`, `create_time desc`, or `rating desc, create_time desc`.
+     * @param {integer} apiParams.pageSize - Optional. The maximum number of reviews to return. The service may return fewer than this value. If unspecified, at most 50 reviews will be returned. The maximum value is 200; values above 200 will be coerced to 200.
+     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous `FetchItemReviews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchItemReviews` must match the call that provided the page token.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.publishers.items.fetchStatus = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:fetchStatus', 'GET', apiParams, clientConfig);
+    this.publishers.items.fetchReviews = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:fetchReviews', 'GET', apiParams, clientConfig);
 
     /**
      * Gets the RatingSummary for the publishers item.
@@ -86,6 +78,17 @@ class Chromewebstore {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.publishers.items.getRatingSummary = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
+     * Rolls back an item's published CRX package to a specified previously published CRX package and publishes it to all users.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. Name of the item to rollback in the form `publishers/{publisherId}/items/{itemId}`
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.publishers.items.rollback = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:rollback', 'POST', apiParams, clientConfig);
 
     /**
      * Query the metrics for an item.
@@ -108,18 +111,15 @@ class Chromewebstore {
     this.publishers.items.queryMetrics = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:queryMetrics', 'GET', apiParams, clientConfig);
 
     /**
-     * Fetch user reviews for an item.
+     * Cancel the current active submission of an item if present. This can be used to cancel the review of a pending submission.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.filter - Optional. A filter to apply to the reviews. Only equality comparison on rating is supported, e.g. `rating = 5`.
-     * @param {string} apiParams.name - (Required) Required. The item resource name whose reviews are being fetched. Format: publishers/{publisher_id}/items/{item_id}
-     * @param {string} apiParams.orderBy - Optional. An optional comma-separated list of fields by which to sort the results. The default sort order is ascending (`asc`). Supported fields are: - `rating`: Supported orders are `asc` (default) and `desc`. - `create_time`: Only `desc` (most recent first) is supported; `desc` must be explicitly specified since the default is `asc`. Example: `rating desc`, `create_time desc`, or `rating desc, create_time desc`.
-     * @param {integer} apiParams.pageSize - Optional. The maximum number of reviews to return. The service may return fewer than this value. If unspecified, at most 50 reviews will be returned. The maximum value is 200; values above 200 will be coerced to 200.
-     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous `FetchItemReviews` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchItemReviews` must match the call that provided the page token.
+     * @param {string} apiParams.name - (Required) Required. Name of the item to cancel the submission of in the form `publishers/{publisherId}/items/{itemId}`
+     * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.publishers.items.fetchReviews = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:fetchReviews', 'GET', apiParams, clientConfig);
+    this.publishers.items.cancelSubmission = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+name}:cancelSubmission', 'POST', apiParams, clientConfig);
 
     this.media = {};
 
