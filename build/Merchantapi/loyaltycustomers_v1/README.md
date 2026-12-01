@@ -4,7 +4,7 @@ Auto-generated client library for using the **Merchant API (version: loyaltycust
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:31:19 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:38:22 GMT
 - **Last Modified:** Sun, 15 Nov 2026 16:31:19 GMT
 - **Created:** Sun, 15 Nov 2026 16:31:19 GMT
 
