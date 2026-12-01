@@ -36,6 +36,18 @@ class Solar {
      */
     this.buildingInsights.findClosest = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/buildingInsights:findClosest', 'GET', apiParams, clientConfig);
 
+    this.geoTiff = {};
+
+    /**
+     * Returns an image by its ID.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.id - Required. The ID of the asset being requested.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.geoTiff.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/geoTiff:get', 'GET', apiParams, clientConfig);
+
     this.dataLayers = {};
 
     /**
@@ -54,18 +66,6 @@ class Solar {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.dataLayers.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/dataLayers:get', 'GET', apiParams, clientConfig);
-
-    this.geoTiff = {};
-
-    /**
-     * Returns an image by its ID.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.id - Required. The ID of the asset being requested.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.geoTiff.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/geoTiff:get', 'GET', apiParams, clientConfig);
   }
 
 /**
