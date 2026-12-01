@@ -19,27 +19,31 @@ class Curationpartners {
     this._servicePath = '';
 
 
-    this.mediaPlanners = {};
-    this.mediaPlanners.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/mediaPlanners:search', 'GET', apiParams, clientConfig);
-    this.mediaPlanners.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/mediaPlanners', 'GET', apiParams, clientConfig);
-
     this.curators = {};
 
     this.curators.dataSegments = {};
+    this.curators.dataSegments.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/dataSegments', 'POST', apiParams, clientConfig);
+    this.curators.dataSegments.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/dataSegments', 'GET', apiParams, clientConfig);
     this.curators.dataSegments.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.curators.dataSegments.activate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:activate', 'POST', apiParams, clientConfig);
-    this.curators.dataSegments.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/dataSegments', 'POST', apiParams, clientConfig);
-    this.curators.dataSegments.deactivate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:deactivate', 'POST', apiParams, clientConfig);
     this.curators.dataSegments.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-    this.curators.dataSegments.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/dataSegments', 'GET', apiParams, clientConfig);
+    this.curators.dataSegments.deactivate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:deactivate', 'POST', apiParams, clientConfig);
+
+    this.curators.curatedPackages = {};
+    this.curators.curatedPackages.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+    this.curators.curatedPackages.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.curators.curatedPackages.deactivate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:deactivate', 'POST', apiParams, clientConfig);
+    this.curators.curatedPackages.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/curatedPackages', 'GET', apiParams, clientConfig);
+    this.curators.curatedPackages.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/curatedPackages', 'POST', apiParams, clientConfig);
+    this.curators.curatedPackages.activate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:activate', 'POST', apiParams, clientConfig);
 
     this.curators.reports = {};
-    this.curators.reports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.curators.reports.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reports', 'POST', apiParams, clientConfig);
+    this.curators.reports.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
     this.curators.reports.run = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:run', 'POST', apiParams, clientConfig);
     this.curators.reports.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
-    this.curators.reports.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-    this.curators.reports.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reports', 'POST', apiParams, clientConfig);
     this.curators.reports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reports', 'GET', apiParams, clientConfig);
+    this.curators.reports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     this.curators.reports.operations = {};
     this.curators.reports.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
@@ -47,13 +51,9 @@ class Curationpartners {
     this.curators.reports.results = {};
     this.curators.reports.results.fetchRows = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:fetchRows', 'GET', apiParams, clientConfig);
 
-    this.curators.curatedPackages = {};
-    this.curators.curatedPackages.activate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:activate', 'POST', apiParams, clientConfig);
-    this.curators.curatedPackages.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/curatedPackages', 'GET', apiParams, clientConfig);
-    this.curators.curatedPackages.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/curatedPackages', 'POST', apiParams, clientConfig);
-    this.curators.curatedPackages.deactivate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:deactivate', 'POST', apiParams, clientConfig);
-    this.curators.curatedPackages.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.curators.curatedPackages.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+    this.mediaPlanners = {};
+    this.mediaPlanners.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/mediaPlanners', 'GET', apiParams, clientConfig);
+    this.mediaPlanners.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/mediaPlanners:search', 'GET', apiParams, clientConfig);
   }
 
 /**
