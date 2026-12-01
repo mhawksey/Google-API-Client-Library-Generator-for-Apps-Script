@@ -37,6 +37,30 @@ class Integrations {
     this.projects.locations.integrations = {};
 
     /**
+     * Generates an integration branch.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. Format: `projects/{project}/locations/{location}/integrations/{integration}`
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.locations.integrations.generateIntegrationBranch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateIntegrationBranch', 'POST', apiParams, clientConfig);
+
+    /**
+     * Executes integrations synchronously. The response is not returned until the requested execution is either fulfilled or experienced an error. Only one integration can be executed. Request format URL: https://integrations.googleapis.com/v2/projects/$PROJECT/locations/$LOCATION/integrations/$INTEGRATION_NAME:execute Request payload: (the entire payload is optional unless input variables need to be set.) {"variable1": "hello world", "variable2": 1, "variable3": {"my_json_key": "my json string value" }
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. The integration resource name.
+     * @param {string} apiParams.requestId - Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned.
+     * @param {string} apiParams.triggerId - Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.locations.integrations.execute = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:execute', 'POST', apiParams, clientConfig);
+
+    /**
      * Recommends tasks to replace a selected task.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.parent - (Required) Required. Format: `projects/{project}/locations/{location}/integrations/{integration}`
@@ -46,6 +70,17 @@ class Integrations {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.locations.integrations.recommendTasks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:recommendTasks', 'POST', apiParams, clientConfig);
+
+    /**
+     * Generates Javascript code for data mapping.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. Format: `projects/{project}/locations/{location}/integrations/{integration}`
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.locations.integrations.generateJavascript = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateJavascript', 'POST', apiParams, clientConfig);
 
     /**
      * Schedules an integration for execution.
@@ -60,41 +95,6 @@ class Integrations {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.locations.integrations.schedule = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:schedule', 'POST', apiParams, clientConfig);
-
-    /**
-     * Generates an integration branch.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. Format: `projects/{project}/locations/{location}/integrations/{integration}`
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.locations.integrations.generateIntegrationBranch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateIntegrationBranch', 'POST', apiParams, clientConfig);
-
-    /**
-     * Generates Javascript code for data mapping.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. Format: `projects/{project}/locations/{location}/integrations/{integration}`
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.locations.integrations.generateJavascript = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateJavascript', 'POST', apiParams, clientConfig);
-
-    /**
-     * Executes integrations synchronously. The response is not returned until the requested execution is either fulfilled or experienced an error. Only one integration can be executed. Request format URL: https://integrations.googleapis.com/v2/projects/$PROJECT/locations/$LOCATION/integrations/$INTEGRATION_NAME:execute Request payload: (the entire payload is optional unless input variables need to be set.) {"variable1": "hello world", "variable2": 1, "variable3": {"my_json_key": "my json string value" }
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. The integration resource name.
-     * @param {string} apiParams.requestId - Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned.
-     * @param {string} apiParams.triggerId - Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.locations.integrations.execute = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:execute', 'POST', apiParams, clientConfig);
 
     /**
      * Generates documentation for an integration version.
