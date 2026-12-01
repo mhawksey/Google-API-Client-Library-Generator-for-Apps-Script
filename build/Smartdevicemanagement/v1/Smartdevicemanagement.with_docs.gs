@@ -21,17 +21,52 @@ class Smartdevicemanagement {
 
     this.enterprises = {};
 
-    this.enterprises.devices = {};
+    this.enterprises.structures = {};
 
     /**
-     * Gets a device managed by the enterprise.
+     * Lists structures managed by the enterprise.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) The name of the device requested. For example: "enterprises/XYZ/devices/123"
+     * @param {string} apiParams.filter - Optional filter to list structures.
+     * @param {string} apiParams.parent - (Required) The parent enterprise to list structures under. E.g. "enterprises/XYZ".
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.enterprises.devices.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.enterprises.structures.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/structures', 'GET', apiParams, clientConfig);
+
+    /**
+     * Gets a structure managed by the enterprise.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) The name of the structure requested. For example: "enterprises/XYZ/structures/ABC".
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.enterprises.structures.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.enterprises.structures.rooms = {};
+
+    /**
+     * Gets a room managed by the enterprise.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) The name of the room requested. For example: "enterprises/XYZ/structures/ABC/rooms/123".
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.enterprises.structures.rooms.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
+     * Lists rooms managed by the enterprise.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) The parent resource name of the rooms requested. For example: "enterprises/XYZ/structures/ABC".
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.enterprises.structures.rooms.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/rooms', 'GET', apiParams, clientConfig);
+
+    this.enterprises.devices = {};
 
     /**
      * Executes a command to device managed by the enterprise.
@@ -55,50 +90,15 @@ class Smartdevicemanagement {
      */
     this.enterprises.devices.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/devices', 'GET', apiParams, clientConfig);
 
-    this.enterprises.structures = {};
-
     /**
-     * Gets a structure managed by the enterprise.
+     * Gets a device managed by the enterprise.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) The name of the structure requested. For example: "enterprises/XYZ/structures/ABC".
+     * @param {string} apiParams.name - (Required) The name of the device requested. For example: "enterprises/XYZ/devices/123"
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.enterprises.structures.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Lists structures managed by the enterprise.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.filter - Optional filter to list structures.
-     * @param {string} apiParams.parent - (Required) The parent enterprise to list structures under. E.g. "enterprises/XYZ".
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.enterprises.structures.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/structures', 'GET', apiParams, clientConfig);
-
-    this.enterprises.structures.rooms = {};
-
-    /**
-     * Lists rooms managed by the enterprise.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) The parent resource name of the rooms requested. For example: "enterprises/XYZ/structures/ABC".
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.enterprises.structures.rooms.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/rooms', 'GET', apiParams, clientConfig);
-
-    /**
-     * Gets a room managed by the enterprise.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) The name of the room requested. For example: "enterprises/XYZ/structures/ABC/rooms/123".
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.enterprises.structures.rooms.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.enterprises.devices.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
   }
 
 /**
