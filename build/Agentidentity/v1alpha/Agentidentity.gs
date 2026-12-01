@@ -22,37 +22,37 @@ class Agentidentity {
     this.projects = {};
 
     this.projects.locations = {};
-    this.projects.locations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
     this.projects.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}/locations', 'GET', apiParams, clientConfig);
-
-    this.projects.locations.accessSummaries = {};
-    this.projects.locations.accessSummaries.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.accessSummaries.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/accessSummaries', 'GET', apiParams, clientConfig);
+    this.projects.locations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
 
     this.projects.locations.authProviders = {};
-    this.projects.locations.authProviders.revokeAuthorization = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:revokeAuthorization', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.authProviders.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.locations.authProviders.queryWorkloads = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:queryWorkloads', 'GET', apiParams, clientConfig);
     this.projects.locations.authProviders.enable = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:enable', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authProviders', 'GET', apiParams, clientConfig);
-    this.projects.locations.authProviders.getIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:getIamPolicy', 'GET', apiParams, clientConfig);
+    this.projects.locations.authProviders.undelete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:undelete', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.revokeAuthorization = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:revokeAuthorization', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.resolveAuthorization = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:resolveAuthorization', 'POST', apiParams, clientConfig);
     this.projects.locations.authProviders.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
     this.projects.locations.authProviders.disable = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:disable', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.getIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:getIamPolicy', 'GET', apiParams, clientConfig);
     this.projects.locations.authProviders.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authProviders', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.setIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:setIamPolicy', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.query = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authProviders:query', 'GET', apiParams, clientConfig);
-    this.projects.locations.authProviders.undelete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:undelete', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
     this.projects.locations.authProviders.testIamPermissions = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:testIamPermissions', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.resolveAuthorization = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:resolveAuthorization', 'POST', apiParams, clientConfig);
-    this.projects.locations.authProviders.queryWorkloads = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:queryWorkloads', 'GET', apiParams, clientConfig);
+    this.projects.locations.authProviders.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.locations.authProviders.query = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authProviders:query', 'GET', apiParams, clientConfig);
+    this.projects.locations.authProviders.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authProviders', 'GET', apiParams, clientConfig);
+    this.projects.locations.authProviders.setIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:setIamPolicy', 'POST', apiParams, clientConfig);
 
     this.projects.locations.authProviders.authorizations = {};
     this.projects.locations.authProviders.authorizations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
     this.projects.locations.authProviders.authorizations.testIamPermissions = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:testIamPermissions', 'POST', apiParams, clientConfig);
     this.projects.locations.authProviders.authorizations.getIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:getIamPolicy', 'GET', apiParams, clientConfig);
     this.projects.locations.authProviders.authorizations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/authorizations', 'GET', apiParams, clientConfig);
-    this.projects.locations.authProviders.authorizations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
     this.projects.locations.authProviders.authorizations.setIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+resource}:setIamPolicy', 'POST', apiParams, clientConfig);
+    this.projects.locations.authProviders.authorizations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.accessSummaries = {};
+    this.projects.locations.accessSummaries.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.accessSummaries.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/accessSummaries', 'GET', apiParams, clientConfig);
   }
 
 /**
