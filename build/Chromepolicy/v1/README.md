@@ -4,8 +4,8 @@ Auto-generated client library for using the **Chrome Policy API (version: v1)** 
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:38:32 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:38:32 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:52:02 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:52:02 GMT
 - **Created:** Sun, 20 Jul 2025 16:15:14 GMT
 
 
@@ -27,6 +27,27 @@ Creates an enterprise file from the content provided by user. Returns a public d
 
 ### `customers`
 
+### `customers.policySchemas`
+
+#### `customers.policySchemas.get()`
+
+Get a specific policy schema for a customer by its resource name.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The policy schema resource name to query. |
+
+#### `customers.policySchemas.list()`
+
+Gets a list of policy schemas that match a specified filter value for a given customer.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageSize` | `integer` | No | The maximum number of policy schemas to return, defaults to 100 and has a maximum of 1000. |
+| `params.filter` | `string` | No | The schema filter used to find a particular schema based on fields like its resource name, description and `additionalTargetKeyNames`. |
+| `params.pageToken` | `string` | No | The page token used to retrieve a specific page of the listing request. |
+| `params.parent` | `string` | Yes | Required. The customer for which the listing request will apply. |
+
 ### `customers.policies`
 
 #### `customers.policies.resolve()`
@@ -40,13 +61,13 @@ Gets the resolved policy values for a list of policies that match a search query
 
 ### `customers.policies.groups`
 
-#### `customers.policies.groups.batchModify()`
+#### `customers.policies.groups.listGroupPriorityOrdering()`
 
-Modify multiple policy values that are applied to a specific group. All targets must have the same target format. That is to say that they must point to the same target resource and must have the same keys specified in `additionalTargetKeyNames`, though the values for those keys may be different. On failure the request will return the error details as part of the google.rpc.Status.
+Retrieve a group priority ordering for an app. The target app must be supplied in `additionalTargetKeyNames` in the PolicyTargetKey. On failure the request will return the error details as part of the google.rpc.Status.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.customer` | `string` | Yes | ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. |
+| `params.customer` | `string` | Yes | Required. ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `customers.policies.groups.batchDelete()`
@@ -58,18 +79,18 @@ Delete multiple policy values that are applied to a specific group. All targets 
 | `params.customer` | `string` | Yes | ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `customers.policies.groups.updateGroupPriorityOrdering()`
+#### `customers.policies.groups.batchModify()`
 
-Update a group priority ordering for an app. The target app must be supplied in `additionalTargetKeyNames` in the PolicyTargetKey. On failure the request will return the error details as part of the google.rpc.Status.
+Modify multiple policy values that are applied to a specific group. All targets must have the same target format. That is to say that they must point to the same target resource and must have the same keys specified in `additionalTargetKeyNames`, though the values for those keys may be different. On failure the request will return the error details as part of the google.rpc.Status.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.customer` | `string` | Yes | Required. ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. |
+| `params.customer` | `string` | Yes | ID of the Google Workspace account or literal "my_customer" for the customer associated to the request. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `customers.policies.groups.listGroupPriorityOrdering()`
+#### `customers.policies.groups.updateGroupPriorityOrdering()`
 
-Retrieve a group priority ordering for an app. The target app must be supplied in `additionalTargetKeyNames` in the PolicyTargetKey. On failure the request will return the error details as part of the google.rpc.Status.
+Update a group priority ordering for an app. The target app must be supplied in `additionalTargetKeyNames` in the PolicyTargetKey. On failure the request will return the error details as part of the google.rpc.Status.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -98,15 +119,6 @@ Modify multiple policy values that are applied to a specific org unit so that th
 
 ### `customers.policies.networks`
 
-#### `customers.policies.networks.removeNetwork()`
-
-Remove an existing network by guid.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.customer` | `string` | Yes | Required. The customer whose network will be removed. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `customers.policies.networks.defineNetwork()`
 
 Define a new network.
@@ -134,23 +146,11 @@ Remove an existing certificate by guid.
 | `params.customer` | `string` | Yes | Required. The customer whose certificate will be removed. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-### `customers.policySchemas`
+#### `customers.policies.networks.removeNetwork()`
 
-#### `customers.policySchemas.get()`
-
-Get a specific policy schema for a customer by its resource name.
+Remove an existing network by guid.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes | Required. The policy schema resource name to query. |
-
-#### `customers.policySchemas.list()`
-
-Gets a list of policy schemas that match a specified filter value for a given customer.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.filter` | `string` | No | The schema filter used to find a particular schema based on fields like its resource name, description and `additionalTargetKeyNames`. |
-| `params.pageToken` | `string` | No | The page token used to retrieve a specific page of the listing request. |
-| `params.parent` | `string` | Yes | Required. The customer for which the listing request will apply. |
-| `params.pageSize` | `integer` | No | The maximum number of policy schemas to return, defaults to 100 and has a maximum of 1000. |
+| `params.customer` | `string` | Yes | Required. The customer whose network will be removed. |
+| `params.requestBody` | `object` | Yes | The request body. |
