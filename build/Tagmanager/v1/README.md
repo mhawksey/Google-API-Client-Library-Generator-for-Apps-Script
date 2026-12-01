@@ -4,8 +4,8 @@ Auto-generated client library for using the **Tag Manager API (version: v1)** in
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 17:01:55 GMT
-- **Last Modified:** Sun, 15 Nov 2026 17:01:55 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:09:39 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:09:39 GMT
 - **Created:** Sun, 20 Jul 2025 16:55:29 GMT
 
 
@@ -15,6 +15,16 @@ Auto-generated client library for using the **Tag Manager API (version: v1)** in
 ## API Reference
 
 ### `accounts`
+
+#### `accounts.update()`
+
+Updates a GTM Account.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the account in storage. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.get()`
 
@@ -31,17 +41,15 @@ Lists all GTM Accounts that a user has access to.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 
-#### `accounts.update()`
+### `accounts.containers`
 
-Updates a GTM Account.
+#### `accounts.containers.list()`
+
+Lists all Containers that belongs to a GTM Account.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the account in storage. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-### `accounts.containers`
 
 #### `accounts.containers.create()`
 
@@ -51,6 +59,15 @@ Creates a Container.
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accounts.containers.get()`
+
+Gets a Container.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
 
 #### `accounts.containers.update()`
 
@@ -69,41 +86,108 @@ Deletes a Container.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
 
-#### `accounts.containers.get()`
+### `accounts.containers.triggers`
 
-Gets a Container.
+#### `accounts.containers.triggers.delete()`
+
+Deletes a GTM Trigger.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
+
+#### `accounts.containers.triggers.update()`
+
+Updates a GTM Trigger.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the trigger in storage. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accounts.containers.triggers.list()`
+
+Lists all GTM Triggers of a Container.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 
-#### `accounts.containers.list()`
+#### `accounts.containers.triggers.create()`
 
-Lists all Containers that belongs to a GTM Account.
+Creates a GTM Trigger.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
-### `accounts.containers.versions`
+#### `accounts.containers.triggers.get()`
 
-#### `accounts.containers.versions.restore()`
+Gets a GTM Trigger.
 
-Restores a Container Version. This will overwrite the container's current configuration (including its variables, triggers and tags). The operation will not have any effect on the version that is being served (i.e. the published version).
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+
+### `accounts.containers.tags`
+
+#### `accounts.containers.tags.get()`
+
+Gets a GTM Tag.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.tagId` | `string` | Yes | The GTM Tag ID. |
 
-#### `accounts.containers.versions.create()`
+#### `accounts.containers.tags.update()`
 
-Creates a Container Version.
+Updates a GTM Tag.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.tagId` | `string` | Yes | The GTM Tag ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the tag in storage. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accounts.containers.tags.delete()`
+
+Deletes a GTM Tag.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.tagId` | `string` | Yes | The GTM Tag ID. |
+
+#### `accounts.containers.tags.list()`
+
+Lists all GTM Tags of a Container.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+
+#### `accounts.containers.tags.create()`
+
+Creates a GTM Tag.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -111,69 +195,86 @@ Creates a Container Version.
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.containers.versions.update()`
+### `accounts.containers.folders`
 
-Updates a Container Version.
+#### `accounts.containers.folders.create()`
+
+Creates a GTM Folder.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the container version in storage. |
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.containers.versions.undelete()`
+#### `accounts.containers.folders.delete()`
 
-Undeletes a Container Version.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
-
-#### `accounts.containers.versions.delete()`
-
-Deletes a Container Version.
+Deletes a GTM Folder.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+| `params.folderId` | `string` | Yes | The GTM Folder ID. |
 
-#### `accounts.containers.versions.get()`
+#### `accounts.containers.folders.update()`
 
-Gets a Container Version.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. Specify published to retrieve the currently published version. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-
-#### `accounts.containers.versions.list()`
-
-Lists all Container Versions of a GTM Container.
+Updates a GTM Folder.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.headers` | `boolean` | No | Retrieve headers only when true. |
-| `params.includeDeleted` | `boolean` | No | Also retrieve deleted (archived) versions when true. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the folder in storage. |
+| `params.folderId` | `string` | Yes | The GTM Folder ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.containers.versions.publish()`
+#### `accounts.containers.folders.get()`
 
-Publishes a Container Version.
+Gets a GTM Folder.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the container version in storage. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.folderId` | `string` | Yes | The GTM Folder ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+#### `accounts.containers.folders.list()`
+
+Lists all GTM Folders of a Container.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+### `accounts.containers.folders.entities`
+
+#### `accounts.containers.folders.entities.list()`
+
+List all entities in a GTM Folder.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.folderId` | `string` | Yes | The GTM Folder ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+
+### `accounts.containers.move_folders`
+
+#### `accounts.containers.move_folders.update()`
+
+Moves entities to a GTM Folder.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.tagId` | `string` | No | The tags to be moved to the folder. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.variableId` | `string` | No | The variables to be moved to the folder. |
+| `params.folderId` | `string` | Yes | The GTM Folder ID. |
+| `params.triggerId` | `string` | No | The triggers to be moved to the folder. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 ### `accounts.containers.environments`
 
@@ -183,38 +284,9 @@ Deletes a GTM Environment.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.environmentId` | `string` | Yes | The GTM Environment ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.environments.get()`
-
-Gets a GTM Environment.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.environmentId` | `string` | Yes | The GTM Environment ID. |
-
-#### `accounts.containers.environments.list()`
-
-Lists all GTM Environments of a GTM Container.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.environments.create()`
-
-Creates a GTM Environment.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.containers.environments.update()`
 
@@ -222,23 +294,51 @@ Updates a GTM Environment.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.environmentId` | `string` | Yes | The GTM Environment ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the environment in storage. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accounts.containers.environments.list()`
+
+Lists all GTM Environments of a GTM Container.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+#### `accounts.containers.environments.get()`
+
+Gets a GTM Environment.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.environmentId` | `string` | Yes | The GTM Environment ID. |
+
+#### `accounts.containers.environments.create()`
+
+Creates a GTM Environment.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `accounts.containers.variables`
 
-#### `accounts.containers.variables.create()`
+#### `accounts.containers.variables.list()`
 
-Creates a GTM Variable.
+Lists all GTM Variables of a Container.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.containers.variables.update()`
 
@@ -246,10 +346,10 @@ Updates a GTM Variable.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.variableId` | `string` | Yes | The GTM Variable ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the variable in storage. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.variableId` | `string` | Yes | The GTM Variable ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.containers.variables.delete()`
@@ -268,86 +368,18 @@ Gets a GTM Variable.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.variableId` | `string` | Yes | The GTM Variable ID. |
 
-#### `accounts.containers.variables.list()`
+#### `accounts.containers.variables.create()`
 
-Lists all GTM Variables of a Container.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-### `accounts.containers.move_folders`
-
-#### `accounts.containers.move_folders.update()`
-
-Moves entities to a GTM Folder.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.tagId` | `string` | No | The tags to be moved to the folder. |
-| `params.folderId` | `string` | Yes | The GTM Folder ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.triggerId` | `string` | No | The triggers to be moved to the folder. |
-| `params.variableId` | `string` | No | The variables to be moved to the folder. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-### `accounts.containers.tags`
-
-#### `accounts.containers.tags.get()`
-
-Gets a GTM Tag.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.tagId` | `string` | Yes | The GTM Tag ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.tags.list()`
-
-Lists all GTM Tags of a Container.
+Creates a GTM Variable.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.tags.delete()`
-
-Deletes a GTM Tag.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.tagId` | `string` | Yes | The GTM Tag ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-
-#### `accounts.containers.tags.create()`
-
-Creates a GTM Tag.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `accounts.containers.tags.update()`
-
-Updates a GTM Tag.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.tagId` | `string` | Yes | The GTM Tag ID. |
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the tag in storage. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `accounts.containers.reauthorize_environments`
@@ -358,128 +390,96 @@ Re-generates the authorization code for a GTM Environment.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.environmentId` | `string` | Yes | The GTM Environment ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+### `accounts.containers.versions`
+
+#### `accounts.containers.versions.get()`
+
+Gets a Container Version.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. Specify published to retrieve the currently published version. |
+
+#### `accounts.containers.versions.restore()`
+
+Restores a Container Version. This will overwrite the container's current configuration (including its variables, triggers and tags). The operation will not have any effect on the version that is being served (i.e. the published version).
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+#### `accounts.containers.versions.undelete()`
+
+Undeletes a Container Version.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+
+#### `accounts.containers.versions.delete()`
+
+Deletes a Container Version.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+#### `accounts.containers.versions.update()`
+
+Updates a Container Version.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the container version in storage. |
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-### `accounts.containers.folders`
+#### `accounts.containers.versions.create()`
 
-#### `accounts.containers.folders.list()`
-
-Lists all GTM Folders of a Container.
+Creates a Container Version.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.folders.delete()`
-
-Deletes a GTM Folder.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.folderId` | `string` | Yes | The GTM Folder ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-
-#### `accounts.containers.folders.create()`
-
-Creates a GTM Folder.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `accounts.containers.folders.update()`
-
-Updates a GTM Folder.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.folderId` | `string` | Yes | The GTM Folder ID. |
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the folder in storage. |
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.containers.folders.get()`
+#### `accounts.containers.versions.publish()`
 
-Gets a GTM Folder.
+Publishes a Container Version.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.containerVersionId` | `string` | Yes | The GTM Container Version ID. |
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.containerId` | `string` | Yes | The GTM Container ID. |
+| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the container version in storage. |
+
+#### `accounts.containers.versions.list()`
+
+Lists all Container Versions of a GTM Container.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.folderId` | `string` | Yes | The GTM Folder ID. |
 | `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-### `accounts.containers.folders.entities`
-
-#### `accounts.containers.folders.entities.list()`
-
-List all entities in a GTM Folder.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.folderId` | `string` | Yes | The GTM Folder ID. |
-
-### `accounts.containers.triggers`
-
-#### `accounts.containers.triggers.get()`
-
-Gets a GTM Trigger.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.triggers.list()`
-
-Lists all GTM Triggers of a Container.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-
-#### `accounts.containers.triggers.delete()`
-
-Deletes a GTM Trigger.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-
-#### `accounts.containers.triggers.create()`
-
-Creates a GTM Trigger.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `accounts.containers.triggers.update()`
-
-Updates a GTM Trigger.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.containerId` | `string` | Yes | The GTM Container ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.triggerId` | `string` | Yes | The GTM Trigger ID. |
-| `params.fingerprint` | `string` | No | When provided, this fingerprint must match the fingerprint of the trigger in storage. |
-| `params.requestBody` | `object` | Yes | The request body. |
+| `params.includeDeleted` | `boolean` | No | Also retrieve deleted (archived) versions when true. |
+| `params.headers` | `boolean` | No | Retrieve headers only when true. |
 
 ### `accounts.permissions`
 
@@ -492,28 +492,9 @@ Creates a user's Account & Container Permissions.
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.permissions.update()`
-
-Updates a user's Account & Container Permissions.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-| `params.permissionId` | `string` | Yes | The GTM User ID. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `accounts.permissions.get()`
 
 Gets a user's Account & Container Permissions.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.permissionId` | `string` | Yes | The GTM User ID. |
-| `params.accountId` | `string` | Yes | The GTM Account ID. |
-
-#### `accounts.permissions.delete()`
-
-Removes a user from the account, revoking access to it and all of its containers.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -527,3 +508,22 @@ List all users that have access to the account along with Account and Container 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.accountId` | `string` | Yes | The GTM Account ID. |
+
+#### `accounts.permissions.delete()`
+
+Removes a user from the account, revoking access to it and all of its containers.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.permissionId` | `string` | Yes | The GTM User ID. |
+
+#### `accounts.permissions.update()`
+
+Updates a user's Account & Container Permissions.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.accountId` | `string` | Yes | The GTM Account ID. |
+| `params.permissionId` | `string` | Yes | The GTM User ID. |
+| `params.requestBody` | `object` | Yes | The request body. |
