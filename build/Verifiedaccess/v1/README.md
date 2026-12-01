@@ -4,7 +4,7 @@ Auto-generated client library for using the **Chrome Verified Access API (versio
 
 ## Metadata
 
-- **Last Checked:** Wed, 01 Jul 2026 00:33:20 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:17:37 GMT
 - **Last Modified:** Mon, 01 Jun 2026 00:24:09 GMT
 - **Created:** Sun, 20 Jul 2025 16:56:31 GMT
 
