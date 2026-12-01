@@ -19,6 +19,15 @@ class Policyanalyzer {
     this._servicePath = '';
 
 
+    this.projects = {};
+
+    this.projects.locations = {};
+
+    this.projects.locations.activityTypes = {};
+
+    this.projects.locations.activityTypes.activities = {};
+    this.projects.locations.activityTypes.activities.query = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/activities:query', 'GET', apiParams, clientConfig);
+
     this.folders = {};
 
     this.folders.locations = {};
@@ -36,15 +45,6 @@ class Policyanalyzer {
 
     this.organizations.locations.activityTypes.activities = {};
     this.organizations.locations.activityTypes.activities.query = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/activities:query', 'GET', apiParams, clientConfig);
-
-    this.projects = {};
-
-    this.projects.locations = {};
-
-    this.projects.locations.activityTypes = {};
-
-    this.projects.locations.activityTypes.activities = {};
-    this.projects.locations.activityTypes.activities.query = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/activities:query', 'GET', apiParams, clientConfig);
   }
 
 /**
