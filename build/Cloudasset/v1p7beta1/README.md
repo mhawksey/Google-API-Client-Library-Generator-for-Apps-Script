@@ -4,7 +4,7 @@ Auto-generated client library for using the **Cloud Asset API (version: v1p7beta
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:39:10 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:52:36 GMT
 - **Last Modified:** Sun, 15 Nov 2026 15:39:10 GMT
 - **Created:** Sun, 20 Jul 2025 16:21:01 GMT
 
