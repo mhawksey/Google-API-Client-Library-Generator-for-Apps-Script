@@ -4,8 +4,8 @@ Auto-generated client library for using the **Chrome Web Store API (version: v1.
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:38:40 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:38:40 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:52:09 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:52:09 GMT
 - **Created:** Sat, 01 Nov 2025 00:25:37 GMT
 
 
@@ -33,15 +33,6 @@ Gets your own Chrome Web Store item.
 | `params.itemId` | `string` | Yes | Unique identifier representing the Chrome App, Chrome Extension, or the Chrome Theme. |
 | `params.projection` | `string` | No | Determines which subset of the item information to return. |
 
-#### `items.update()`
-
-Updates an existing item.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.itemId` | `string` | Yes | The ID of the item to upload. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `items.publish()`
 
 Publishes an item.
@@ -52,4 +43,13 @@ Publishes an item.
 | `params.reviewExemption` | `boolean` | No | Optional. The caller request to exempt the review and directly publish because the update is within the list that we can automatically validate. The API will check if the exemption can be granted using real time data. |
 | `params.publishTarget` | `string` | No | Provide defined publishTarget in URL (case sensitive): publishTarget="trustedTesters" or publishTarget="default". Defaults to publishTarget="default". |
 | `params.itemId` | `string` | Yes | The ID of the item to publish. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `items.update()`
+
+Updates an existing item.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.itemId` | `string` | Yes | The ID of the item to upload. |
 | `params.requestBody` | `object` | Yes | The request body. |
