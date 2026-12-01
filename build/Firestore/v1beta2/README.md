@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud Firestore API (version: v1be
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:19:41 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:19:41 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:25:01 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:25:01 GMT
 - **Created:** Sun, 20 Jul 2025 16:33:56 GMT
 
 
@@ -18,15 +18,6 @@ Auto-generated client library for using the **Cloud Firestore API (version: v1be
 
 ### `projects.databases`
 
-#### `projects.databases.importDocuments()`
-
-Imports documents into Google Cloud Firestore. Existing documents with the same name are overwritten. The import occurs in the background and its progress can be monitored and managed via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is possible that a subset of the data has already been imported to Cloud Firestore.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Database to import into. Should be of the form: `projects/{project_id}/databases/{database_id}`. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `projects.databases.exportDocuments()`
 
 Exports a copy of all or a subset of documents from Google Cloud Firestore to another storage system, such as Google Cloud Storage. Recent updates to documents may not be reflected in the export. The export occurs in the background and its progress can be monitored and managed via the Operation resource that is created. The output of an export may only be used once the associated operation is done. If an export operation is cancelled before completion it may leave partial data behind in Google Cloud Storage.
@@ -36,7 +27,54 @@ Exports a copy of all or a subset of documents from Google Cloud Firestore to an
 | `params.name` | `string` | Yes | Database to export. Should be of the form: `projects/{project_id}/databases/{database_id}`. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
+#### `projects.databases.importDocuments()`
+
+Imports documents into Google Cloud Firestore. Existing documents with the same name are overwritten. The import occurs in the background and its progress can be monitored and managed via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is possible that a subset of the data has already been imported to Cloud Firestore.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Database to import into. Should be of the form: `projects/{project_id}/databases/{database_id}`. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
 ### `projects.databases.collectionGroups`
+
+### `projects.databases.collectionGroups.indexes`
+
+#### `projects.databases.collectionGroups.indexes.list()`
+
+Lists composite indexes.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageToken` | `string` | No | A page token, returned from a previous call to FirestoreAdmin.ListIndexes, that may be used to get the next page of results. |
+| `params.parent` | `string` | Yes | A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` |
+| `params.pageSize` | `integer` | No | The number of results to return. |
+| `params.filter` | `string` | No | The filter to apply to list results. |
+
+#### `projects.databases.collectionGroups.indexes.delete()`
+
+Deletes a composite index.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}` |
+
+#### `projects.databases.collectionGroups.indexes.create()`
+
+Creates a composite index. This returns a google.longrunning.Operation which may be used to track the status of the creation. The metadata for the operation will be the type IndexOperationMetadata.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.parent` | `string` | Yes | A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.databases.collectionGroups.indexes.get()`
+
+Gets a composite index.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}` |
 
 ### `projects.databases.collectionGroups.fields`
 
@@ -46,10 +84,10 @@ Lists the field configuration and metadata for this database. Currently, Firesto
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageToken` | `string` | No | A page token, returned from a previous call to FirestoreAdmin.ListFields, that may be used to get the next page of results. |
-| `params.filter` | `string` | No | The filter to apply to list results. Currently, FirestoreAdmin.ListFields only supports listing fields that have been explicitly overridden. To issue this query, call FirestoreAdmin.ListFields with the filter set to `indexConfig.usesAncestorConfig:false`. |
 | `params.pageSize` | `integer` | No | The number of results to return. |
 | `params.parent` | `string` | Yes | A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` |
+| `params.pageToken` | `string` | No | A page token, returned from a previous call to FirestoreAdmin.ListFields, that may be used to get the next page of results. |
+| `params.filter` | `string` | No | The filter to apply to list results. Currently, FirestoreAdmin.ListFields only supports listing fields that have been explicitly overridden. To issue this query, call FirestoreAdmin.ListFields with the filter set to `indexConfig.usesAncestorConfig:false`. |
 
 #### `projects.databases.collectionGroups.fields.patch()`
 
@@ -68,41 +106,3 @@ Gets the metadata and configuration for a Field.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_id}` |
-
-### `projects.databases.collectionGroups.indexes`
-
-#### `projects.databases.collectionGroups.indexes.list()`
-
-Lists composite indexes.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` |
-| `params.pageSize` | `integer` | No | The number of results to return. |
-| `params.pageToken` | `string` | No | A page token, returned from a previous call to FirestoreAdmin.ListIndexes, that may be used to get the next page of results. |
-| `params.filter` | `string` | No | The filter to apply to list results. |
-
-#### `projects.databases.collectionGroups.indexes.get()`
-
-Gets a composite index.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}` |
-
-#### `projects.databases.collectionGroups.indexes.create()`
-
-Creates a composite index. This returns a google.longrunning.Operation which may be used to track the status of the creation. The metadata for the operation will be the type IndexOperationMetadata.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.databases.collectionGroups.indexes.delete()`
-
-Deletes a composite index.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | A name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}` |
