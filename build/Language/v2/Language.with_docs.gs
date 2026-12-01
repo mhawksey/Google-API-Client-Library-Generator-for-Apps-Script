@@ -22,6 +22,16 @@ class Language {
     this.documents = {};
 
     /**
+     * Finds named entities (currently proper names and common nouns) in the text along with entity types, probability, mentions for each entity, and other properties.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.documents.analyzeEntities = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/documents:analyzeEntities', 'POST', apiParams, clientConfig);
+
+    /**
      * A convenience method that provides all features in one call.
      * @param {object} apiParams - The parameters for the API request.
      * @param {object} apiParams.requestBody - The request body.
@@ -60,16 +70,6 @@ class Language {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.documents.moderateText = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/documents:moderateText', 'POST', apiParams, clientConfig);
-
-    /**
-     * Finds named entities (currently proper names and common nouns) in the text along with entity types, probability, mentions for each entity, and other properties.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.documents.analyzeEntities = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/documents:analyzeEntities', 'POST', apiParams, clientConfig);
   }
 
 /**
