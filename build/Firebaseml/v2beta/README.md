@@ -4,7 +4,7 @@ Auto-generated client library for using the **Firebase ML API (version: v2beta)*
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:19:17 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:24:22 GMT
 - **Last Modified:** Tue, 30 Jun 2026 23:54:33 GMT
 - **Created:** Sun, 20 Jul 2025 16:33:43 GMT
 
