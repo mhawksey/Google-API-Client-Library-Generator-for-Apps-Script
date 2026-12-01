@@ -19,56 +19,10 @@ class Searchads360 {
     this._servicePath = '';
 
 
-    this.customers = {};
-
-    /**
-     * Returns resource names of customers directly accessible by the user authenticating the call. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QuotaError]() [RequestError]()
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.customers.listAccessibleCustomers = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers:listAccessibleCustomers', 'GET', apiParams, clientConfig);
-
-    this.customers.customColumns = {};
-
-    /**
-     * Returns the requested custom column in full detail.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.resourceName - (Required) Required. The resource name of the custom column to fetch.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.customers.customColumns.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/{+resourceName}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Returns all the custom columns associated with the customer in full detail.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.customerId - (Required) Required. The ID of the customer to apply the CustomColumn list operation to.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.customers.customColumns.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers/{+customerId}/customColumns', 'GET', apiParams, clientConfig);
-
-    this.customers.searchAds360 = {};
-
-    /**
-     * Returns all rows that match the search query. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]()
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.customerId - (Required) Required. The ID of the customer being queried.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.customers.searchAds360.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers/{+customerId}/searchAds360:search', 'POST', apiParams, clientConfig);
-
     this.searchAds360Fields = {};
 
     /**
-     * Returns all fields that match the search [query](/search-ads/reporting/concepts/field-service#use_a_query_to_get_field_details). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]()
+     * Returns all fields that match the search [query](https://developers.google.com/search-ads/reporting/concepts/field-service#use_a_query_to_get_field_details). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]()
      * @param {object} apiParams - The parameters for the API request.
      * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
@@ -86,6 +40,52 @@ class Searchads360 {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.searchAds360Fields.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/{+resourceName}', 'GET', apiParams, clientConfig);
+
+    this.customers = {};
+
+    /**
+     * Returns resource names of customers directly accessible by the user authenticating the call. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QuotaError]() [RequestError]()
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.customers.listAccessibleCustomers = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers:listAccessibleCustomers', 'GET', apiParams, clientConfig);
+
+    this.customers.customColumns = {};
+
+    /**
+     * Returns all the custom columns associated with the customer in full detail.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.customerId - (Required) Required. The ID of the customer to apply the CustomColumn list operation to.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.customers.customColumns.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers/{+customerId}/customColumns', 'GET', apiParams, clientConfig);
+
+    /**
+     * Returns the requested custom column in full detail.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.resourceName - (Required) Required. The resource name of the custom column to fetch.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.customers.customColumns.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/{+resourceName}', 'GET', apiParams, clientConfig);
+
+    this.customers.searchAds360 = {};
+
+    /**
+     * Returns all rows that match the search query. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]()
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.customerId - (Required) Required. The ID of the customer being queried.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.customers.searchAds360.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v0/customers/{+customerId}/searchAds360:search', 'POST', apiParams, clientConfig);
   }
 
 /**
