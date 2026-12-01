@@ -24,14 +24,15 @@ class Firebasecrashlytics {
     this.projects.apps = {};
 
     /**
-     * Retrieves the Android Profiling Manager configuration for an app.
+     * Creates a Cloud Monitoring AlertPolicy for the requested Crashlytics Web alert type and returns the created resource reference.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the Profiling Manager configuration to retrieve. Format: "projects/{project}/apps/{app}/profilingManagerConfig".
+     * @param {string} apiParams.name - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
+     * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.apps.getProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.apps.generateAlertPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:generateAlertPolicy', 'POST', apiParams, clientConfig);
 
     /**
      * Updates the Android Profiling Manager configuration for an app.
@@ -46,59 +47,97 @@ class Firebasecrashlytics {
     this.projects.apps.updateProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
 
     /**
-     * Creates a Cloud Monitoring AlertPolicy for the requested Crashlytics Web alert type and returns the created resource reference.
+     * Retrieves the Android Profiling Manager configuration for an app.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
+     * @param {string} apiParams.name - (Required) Required. The resource name of the Profiling Manager configuration to retrieve. Format: "projects/{project}/apps/{app}/profilingManagerConfig".
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.getProfilingManagerConfig = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+
+    this.projects.apps.issues = {};
+
+    /**
+     * Change the state of a group of issues. This method is not atomic, so partial failures can occur. In the event of a partial failure, the request will fail and you will need to call `GetIssue` to see which issues were not updated.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. The parent resource shared by all issues being updated. Format: projects/{project}/apps/{app}. If this is set, the parent field in the UpdateIssueRequest messages must either be empty or match this field.
      * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.apps.generateAlertPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:generateAlertPolicy', 'POST', apiParams, clientConfig);
-
-    this.projects.apps.events = {};
+    this.projects.apps.issues.batchUpdate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/issues:batchUpdate', 'POST', apiParams, clientConfig);
 
     /**
-     * List the events for an issue matching filter criteria, sorted in descending order by timestamp.
+     * Retrieve an issue.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.filter.browser.displayNames - Optional. Only count events from the given browser. This string matches Browser.display_name. Format: "name (display_version)" e.g. "Chrome (123)", or just "name" for all possible versions, e.g. simply "Chrome".
-     * @param {string} apiParams.filter.device.displayNames - Only counts events from the given Device model. This string matches Device.display_name. Format: "manufacturer (model)" e.g. "Google (Pixel 6)", or just "manufacturer" for all possible models, e.g. simply "Google". Note that a device's marketing_name field can not be used for filtering.
-     * @param {string} apiParams.filter.device.formFactors - Only counts events from devices with the given form factor (e.g. phone or tablet).
-     * @param {string} apiParams.filter.interval.endTime - Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end.
-     * @param {string} apiParams.filter.interval.startTime - Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start.
-     * @param {string} apiParams.filter.issue.content - Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar").
-     * @param {string} apiParams.filter.issue.errorTypes - Optional. Only counts events of the given error types. This field matches [Issue.error_type].
-     * @param {string} apiParams.filter.issue.id - Optional. Only counts events in the given issue ID. This field matches [Issue.id].
-     * @param {string} apiParams.filter.issue.signals - Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal].
-     * @param {string} apiParams.filter.issue.state - Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports.
-     * @param {string} apiParams.filter.issue.states - Optional. Only includes events for issues with the given issue states. Only available for `topIssues` reports.
-     * @param {string} apiParams.filter.issue.variantId - Optional. Only counts events for the given issue variant ID. This field matches [IssueVariant.id].
-     * @param {string} apiParams.filter.operatingSystem.displayNames - Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS".
-     * @param {string} apiParams.filter.version.displayNames - Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)".
-     * @param {string} apiParams.filterExpression - Optional. Filters events by custom keys (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported forms: * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different keys: `custom_keys.level = "vip" AND custom_keys.region = "us"` Keys are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. OR across different keys, repeating a key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160).
-     * @param {integer} apiParams.pageSize - Optional. The maximum number of events per page. If omitted, defaults to 10.
+     * @param {string} apiParams.name - (Required) Required. The name of the issue to retrieve. Format: "projects/{project}/apps/{app}/issues/{issue}".
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.issues.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
+     * Change the state of an issue.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. Output only. Immutable. Identifier. The name of the issue resource. Format: "projects/{project}/apps/{app}/issues/{issue}".
+     * @param {string} apiParams.updateMask - Optional. The list of Issue fields to update. Currently only "state" is mutable.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.issues.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
+
+    this.projects.apps.issues.notes = {};
+
+    /**
+     * Delete a note by its name.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The name of the note to delete. Format: projects/{project}/apps/{app}/issues/{issue}/notes/{note}.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.issues.notes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+
+    /**
+     * Create a new note for an issue.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. The parent resource where this note will be created. Format: "projects/{project}/apps/{app}/issues/{issue}".
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.issues.notes.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'POST', apiParams, clientConfig);
+
+    /**
+     * List all notes for a certain issue, sorted in descending order by timestamp.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {integer} apiParams.pageSize - Optional. The maximum number of notes per page. If omitted, defaults to 10.
      * @param {string} apiParams.pageToken - Optional. A page token, received from a previous calls.
-     * @param {string} apiParams.parent - (Required) Required. The Firebase application. Format: "projects/{project}/apps/{app_id}".
-     * @param {string} apiParams.readMask - Optional. The list of Event fields to include in the response. If omitted, the full event is returned.
+     * @param {string} apiParams.parent - (Required) Required. The issue the notes belongs to. Format: "projects/{project}/apps/{app}/issues/{issue}".
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.apps.events.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events', 'GET', apiParams, clientConfig);
-
-    /**
-     * Fetch a batch of up to 100 events by name.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.names - Required. The resource names of the desired events. A maximum of 100 events can be retrieved in a batch. Format: "projects/{project}/apps/{app_id}/events/{event_id}". The app_id and event_id are required, but project may be "-" to conserve space in long URIs.
-     * @param {string} apiParams.parent - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
-     * @param {string} apiParams.readMask - Optional. The list of Event fields to include in the response. If omitted, the full event is returned.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.events.batchGet = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events:batchGet', 'GET', apiParams, clientConfig);
+    this.projects.apps.issues.notes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'GET', apiParams, clientConfig);
 
     this.projects.apps.reports = {};
+
+    /**
+     * List all of the available reports.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.parent - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
+     * @param {string} apiParams.view - Optional. Response view. If not set, defaults to `REPORT_VIEW_BASIC`. `REPORT_VIEW_FULL` is not supported for list operations.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.reports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/reports', 'GET', apiParams, clientConfig);
 
     /**
      * Get a report with its computed results.
@@ -130,16 +169,47 @@ class Firebasecrashlytics {
      */
     this.projects.apps.reports.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
 
+    this.projects.apps.events = {};
+
     /**
-     * List all of the available reports.
+     * List the events for an issue matching filter criteria, sorted in descending order by timestamp.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
-     * @param {string} apiParams.view - Optional. Response view. If not set, defaults to `REPORT_VIEW_BASIC`. `REPORT_VIEW_FULL` is not supported for list operations.
+     * @param {string} apiParams.filter.browser.displayNames - Optional. Only count events from the given browser. This string matches Browser.display_name. Format: "name (display_version)" e.g. "Chrome (123)", or just "name" for all possible versions, e.g. simply "Chrome".
+     * @param {string} apiParams.filter.device.displayNames - Only counts events from the given Device model. This string matches Device.display_name. Format: "manufacturer (model)" e.g. "Google (Pixel 6)", or just "manufacturer" for all possible models, e.g. simply "Google". Note that a device's marketing_name field can not be used for filtering.
+     * @param {string} apiParams.filter.device.formFactors - Only counts events from devices with the given form factor (e.g. phone or tablet).
+     * @param {string} apiParams.filter.interval.endTime - Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end.
+     * @param {string} apiParams.filter.interval.startTime - Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start.
+     * @param {string} apiParams.filter.issue.content - Optional. A space separated list of filter terms matched against the contents of the issue. Contents include the title and the stack trace. Matches must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter terms match. All non-alphanumeric characters are ignored for matching. Filtering is assumed to be prefix-search and order-independent unless phrases are surrounded by "". Any terms contained in quotes are searched using exact-match (given filter term "foo", we will not return "foobar"), and must appear in the order given exactly. To get order-dependence but prefix-search, use a * within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc xyz foobar").
+     * @param {string} apiParams.filter.issue.errorTypes - Optional. Only counts events of the given error types. This field matches [Issue.error_type].
+     * @param {string} apiParams.filter.issue.id - Optional. Only counts events in the given issue ID. This field matches [Issue.id].
+     * @param {string} apiParams.filter.issue.signals - Optional. Only returns issues currently marked with the given signals. This field matches [Issue.signals.signal].
+     * @param {string} apiParams.filter.issue.state - Optional. Deprecated: Prefer `states` field. Only includes events for issues with the given issue state. Only available for `topIssues` reports.
+     * @param {string} apiParams.filter.issue.states - Optional. Only includes events for issues with the given issue states. Only available for `topIssues` reports.
+     * @param {string} apiParams.filter.issue.variantId - Optional. Only counts events for the given issue variant ID. This field matches [IssueVariant.id].
+     * @param {string} apiParams.filter.operatingSystem.displayNames - Only counts events in the given operating system and version. This string matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "Android (11)". or just "osName" for all versions, e.g. simply "iPadOS".
+     * @param {string} apiParams.filter.version.displayNames - Only counts events in the given app version. This string matches Version.display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)".
+     * @param {string} apiParams.filterExpression - Optional. Filters events by `crashlytics_session_id` and/or `custom_keys` (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has: `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across session IDs: `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` * `custom_keys.` (matches Event.custom_keys): * Equality: `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND across different fields or custom keys: * `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region = "us"` Filtering by `crashlytics_session_id` is supported only for mobile apps; requests for web apps that specify `crashlytics_session_id` are rejected with INVALID_ARGUMENT. Custom keys and values are case-sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`. Empty `crashlytics_session_id` values, OR across different fields or keys, repeating the same field or key within an AND, NOT, and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use `custom_keys.:*` to match events that set a key to any value. This filter expression applies in addition to the `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160).
+     * @param {integer} apiParams.pageSize - Optional. The maximum number of events per page. If omitted, defaults to 10.
+     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous calls.
+     * @param {string} apiParams.parent - (Required) Required. The Firebase application. Format: "projects/{project}/apps/{app_id}".
+     * @param {string} apiParams.readMask - Optional. The list of Event fields to include in the response. If omitted, the full event is returned.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.apps.reports.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/reports', 'GET', apiParams, clientConfig);
+    this.projects.apps.events.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events', 'GET', apiParams, clientConfig);
+
+    /**
+     * Fetch a batch of up to 100 events by name.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.names - Required. The resource names of the desired events. A maximum of 100 events can be retrieved in a batch. Format: "projects/{project}/apps/{app_id}/events/{event_id}". The app_id and event_id are required, but project may be "-" to conserve space in long URIs.
+     * @param {string} apiParams.parent - (Required) Required. The firebase application. Format: "projects/{project}/apps/{app_id}".
+     * @param {string} apiParams.readMask - Optional. The list of Event fields to include in the response. If omitted, the full event is returned.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.apps.events.batchGet = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/events:batchGet', 'GET', apiParams, clientConfig);
 
     this.projects.apps.users = {};
 
@@ -152,76 +222,6 @@ class Firebasecrashlytics {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.apps.users.deleteCrashReports = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-
-    this.projects.apps.issues = {};
-
-    /**
-     * Retrieve an issue.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The name of the issue to retrieve. Format: "projects/{project}/apps/{app}/issues/{issue}".
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Change the state of an issue.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Output only. Immutable. Identifier. The name of the issue resource. Format: "projects/{project}/apps/{app}/issues/{issue}".
-     * @param {string} apiParams.updateMask - Optional. The list of Issue fields to update. Currently only "state" is mutable.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
-
-    /**
-     * Change the state of a group of issues. This method is not atomic, so partial failures can occur. In the event of a partial failure, the request will fail and you will need to call `GetIssue` to see which issues were not updated.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. The parent resource shared by all issues being updated. Format: projects/{project}/apps/{app}. If this is set, the parent field in the UpdateIssueRequest messages must either be empty or match this field.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.batchUpdate = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/issues:batchUpdate', 'POST', apiParams, clientConfig);
-
-    this.projects.apps.issues.notes = {};
-
-    /**
-     * List all notes for a certain issue, sorted in descending order by timestamp.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {integer} apiParams.pageSize - Optional. The maximum number of notes per page. If omitted, defaults to 10.
-     * @param {string} apiParams.pageToken - Optional. A page token, received from a previous calls.
-     * @param {string} apiParams.parent - (Required) Required. The issue the notes belongs to. Format: "projects/{project}/apps/{app}/issues/{issue}".
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.notes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'GET', apiParams, clientConfig);
-
-    /**
-     * Delete a note by its name.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The name of the note to delete. Format: projects/{project}/apps/{app}/issues/{issue}/notes/{note}.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.notes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-
-    /**
-     * Create a new note for an issue.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.parent - (Required) Required. The parent resource where this note will be created. Format: "projects/{project}/apps/{app}/issues/{issue}".
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.apps.issues.notes.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/notes', 'POST', apiParams, clientConfig);
   }
 
 /**
