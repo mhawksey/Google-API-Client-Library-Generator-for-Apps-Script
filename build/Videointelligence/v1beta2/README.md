@@ -4,7 +4,7 @@ Auto-generated client library for using the **Cloud Video Intelligence API (vers
 
 ## Metadata
 
-- **Last Checked:** Wed, 01 Jul 2026 00:33:29 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:18:00 GMT
 - **Last Modified:** Fri, 01 May 2026 00:37:11 GMT
 - **Created:** Sun, 20 Jul 2025 16:56:54 GMT
 
