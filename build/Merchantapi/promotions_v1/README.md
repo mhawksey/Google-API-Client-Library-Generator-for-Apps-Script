@@ -4,8 +4,8 @@ Auto-generated client library for using the **Merchant API (version: promotions_
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:31:35 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:31:35 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:38:39 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:38:39 GMT
 - **Created:** Sun, 31 Aug 2025 23:44:08 GMT
 
 
@@ -17,15 +17,6 @@ Auto-generated client library for using the **Merchant API (version: promotions_
 ### `accounts`
 
 ### `accounts.promotions`
-
-#### `accounts.promotions.insert()`
-
-Inserts a promotion for your Merchant Center account. If the promotion already exists, then it updates the promotion instead.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The account where the promotion will be inserted. Format: accounts/{account} |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.promotions.get()`
 
@@ -42,5 +33,14 @@ Lists the promotions in your Merchant Center account. The response might contain
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The account to list processed promotions for. Format: `accounts/{account}` |
-| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `ListPromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPromotions` must match the call that provided the page token. |
 | `params.pageSize` | `integer` | No | Optional. The maximum number of promotions to return. The service may return fewer than this value. The maximum value is 250; values above 250 will be coerced to 250. If unspecified, the maximum number of promotions will be returned. |
+| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `ListPromotions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPromotions` must match the call that provided the page token. |
+
+#### `accounts.promotions.insert()`
+
+Inserts a promotion for your Merchant Center account. If the promotion already exists, then it updates the promotion instead.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.parent` | `string` | Yes | Required. The account where the promotion will be inserted. Format: accounts/{account} |
+| `params.requestBody` | `object` | Yes | The request body. |
