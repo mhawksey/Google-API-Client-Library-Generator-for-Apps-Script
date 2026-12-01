@@ -22,17 +22,6 @@ class Deepreview {
     this.documents = {};
 
     /**
-     * Estimates what a review of a document would cost on the caller's Gemini API key. The estimate comes from what past reviews with the same model, depth, and thinking level cost, adjusted to this document's size and repriced at the Gemini API's current list prices. It covers one review attempt that runs to completion, and doesn't include retries after errors.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.document - (Required) Required. The document to review.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.documents.estimateReviewCost = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+document}:estimateReviewCost', 'POST', apiParams, clientConfig);
-
-    /**
      * Retrieves document metadata. The returned document includes its `latest_review_summary` when a review exists.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.name - (Required) Required. The resource name of the document to retrieve.
@@ -41,6 +30,19 @@ class Deepreview {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.documents.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
+     * Lists documents for the authenticated caller with cursor pagination. Each returned document includes its `latest_review_summary` when a review exists.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.filter - Optional. Custom filter expressions are not currently supported; non-empty values return INVALID_ARGUMENT.
+     * @param {string} apiParams.orderBy - Optional. Custom order_by expressions are not currently supported; non-empty values return INVALID_ARGUMENT.
+     * @param {integer} apiParams.pageSize - Optional. The maximum number of documents to return in a single page. The server may return fewer than this value. If unspecified, at most 50 documents will be returned. The maximum value is 100; values above 100 will be coerced to 100.
+     * @param {string} apiParams.pageToken - Optional. A page token received from a previous `ListDocuments` call.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.documents.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/documents', 'GET', apiParams, clientConfig);
 
     /**
      * Deletes a document and its stored content. If `force` is set to `true`, any associated reviews are also deleted.
@@ -55,17 +57,15 @@ class Deepreview {
     this.documents.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
 
     /**
-     * Lists documents for the authenticated caller with cursor pagination. Each returned document includes its `latest_review_summary` when a review exists.
+     * Estimates what a review of a document would cost and how long it will take on the caller's Gemini API key. The USD cost range comes from what comparable past reviews with the same model, depth, and thinking level cost, adjusted to this document's size, repriced at the Gemini API's current list prices, and including explicit context cache creation and storage fees when supported. It covers one review run to completion and doesn't include retries after errors. Structural guidance (document token count, estimated model calls, explicit context caching support, and tier-split turnaround durations) is populated whenever the document can be measured, even when too few comparable past reviews exist to compute USD cost percentiles.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.filter - Optional. Custom filter expressions are not currently supported; non-empty values return INVALID_ARGUMENT.
-     * @param {string} apiParams.orderBy - Optional. Custom order_by expressions are not currently supported; non-empty values return INVALID_ARGUMENT.
-     * @param {integer} apiParams.pageSize - Optional. The maximum number of documents to return in a single page. The server may return fewer than this value. If unspecified, at most 50 documents will be returned. The maximum value is 100; values above 100 will be coerced to 100.
-     * @param {string} apiParams.pageToken - Optional. A page token received from a previous `ListDocuments` call.
+     * @param {string} apiParams.document - (Required) Required. The document to review.
+     * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.documents.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/documents', 'GET', apiParams, clientConfig);
+    this.documents.estimateReviewCost = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+document}:estimateReviewCost', 'POST', apiParams, clientConfig);
 
     this.documents.reviews = {};
 
@@ -106,17 +106,23 @@ class Deepreview {
      */
     this.documents.reviews.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reviews', 'GET', apiParams, clientConfig);
 
-    this.media = {};
+    this.operations = {};
+
+    this.operations.documents = {};
+
+    this.operations.documents.reviews = {};
 
     /**
-     * Downloads the original document content (PDF binary) using media streaming. Pass `alt=media` as a query parameter to stream the binary PDF bytes. Without `alt=media`, a JSON response is returned.
+     * Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the document to download.
+     * @param {string} apiParams.name - (Required) The name of the operation resource.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.media.download = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:download', 'GET', apiParams, clientConfig);
+    this.operations.documents.reviews.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.media = {};
 
     /**
      * Creates a new Document resource and ingests the manuscript using media upload or Google Drive.
@@ -134,6 +140,16 @@ class Deepreview {
       return this._makeRequest(path, 'POST', apiParams, clientConfig);
     };
 
+    /**
+     * Downloads the original document content (PDF binary) using media streaming. Pass `alt=media` as a query parameter to stream the binary PDF bytes. Without `alt=media`, a JSON response is returned.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the document to download.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.media.download = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:download', 'GET', apiParams, clientConfig);
+
     this.v1 = {};
 
     /**
@@ -145,22 +161,6 @@ class Deepreview {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.v1.getUserQuota = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-
-    this.operations = {};
-
-    this.operations.documents = {};
-
-    this.operations.documents.reviews = {};
-
-    /**
-     * Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) The name of the operation resource.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.operations.documents.reviews.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
   }
 
 /**
