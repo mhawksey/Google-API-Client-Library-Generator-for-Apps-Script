@@ -44,18 +44,6 @@ class Toolresults {
     this.projects.histories = {};
 
     /**
-     * Creates a History. The returned History will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing project does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories', 'POST', apiParams, clientConfig);
-
-    /**
      * Gets a History. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the History does not exist
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.historyId - (Required) A History id. Required.
@@ -79,7 +67,46 @@ class Toolresults {
      */
     this.projects.histories.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories', 'GET', apiParams, clientConfig);
 
+    /**
+     * Creates a History. The returned History will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing project does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories', 'POST', apiParams, clientConfig);
+
     this.projects.histories.executions = {};
+
+    /**
+     * Creates an Execution. The returned Execution will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing History does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions', 'POST', apiParams, clientConfig);
+
+    /**
+     * Updates an existing Execution with the supplied partial entity. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal - NOT_FOUND - if the containing History does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) Required.
+     * @param {string} apiParams.historyId - (Required) Required.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}', 'PATCH', apiParams, clientConfig);
 
     /**
      * Gets an Execution. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Execution does not exist
@@ -106,34 +133,34 @@ class Toolresults {
      */
     this.projects.histories.executions.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions', 'GET', apiParams, clientConfig);
 
+    this.projects.histories.executions.steps = {};
+
     /**
-     * Updates an existing Execution with the supplied partial entity. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal - NOT_FOUND - if the containing History does not exist
+     * Retrieves a PerfMetricsSummary. May return any of the following error code(s): - NOT_FOUND - The specified PerfMetricsSummary does not exist
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) Required.
-     * @param {string} apiParams.historyId - (Required) Required.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
-     * @param {object} apiParams.requestBody - The request body.
+     * @param {string} apiParams.executionId - (Required) A tool results execution ID.
+     * @param {string} apiParams.historyId - (Required) A tool results history ID.
+     * @param {string} apiParams.projectId - (Required) The cloud project
+     * @param {string} apiParams.stepId - (Required) A tool results step ID.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.histories.executions.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}', 'PATCH', apiParams, clientConfig);
+    this.projects.histories.executions.steps.getPerfMetricsSummary = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfMetricsSummary', 'GET', apiParams, clientConfig);
 
     /**
-     * Creates an Execution. The returned Execution will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing History does not exist
+     * Publish xml files to an existing Step. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal, e.g. try to upload a duplicate xml file or a file too large. - NOT_FOUND - if the containing Execution does not exist
      * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
      * @param {string} apiParams.historyId - (Required) A History id. Required.
      * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
+     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
      * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.projects.histories.executions.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions', 'POST', apiParams, clientConfig);
-
-    this.projects.histories.executions.steps = {};
+    this.projects.histories.executions.steps.publishXunitXmlFiles = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}:publishXunitXmlFiles', 'POST', apiParams, clientConfig);
 
     /**
      * Lists accessibility clusters for a given Step May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if an argument in the request happens to be invalid; e.g. if the locale format is incorrect - NOT_FOUND - if the containing Step does not exist
@@ -145,6 +172,35 @@ class Toolresults {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.histories.executions.steps.accessibilityClusters = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/{+name}:accessibilityClusters', 'GET', apiParams, clientConfig);
+
+    /**
+     * Lists Steps for a given Execution. The steps are sorted by creation_time in descending order. The step_id key will be used to order the steps with the same creation_time. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if an argument in the request happens to be invalid; e.g. if an attempt is made to list the children of a nonexistent Step - NOT_FOUND - if the containing Execution does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {integer} apiParams.pageSize - The maximum number of Steps to fetch. Default value: 25. The server will use this default if the field is not set or has a value of 0. Optional.
+     * @param {string} apiParams.pageToken - A continuation token to resume the query at the next item. Optional.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.steps.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps', 'GET', apiParams, clientConfig);
+
+    /**
+     * Updates an existing Step with the supplied partial entity. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal (e.g try to upload a duplicate xml file), if the updated step is too large (more than 10Mib) - NOT_FOUND - if the containing Execution does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
+     * @param {string} apiParams.stepId - (Required) A Step id. Required.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.steps.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}', 'PATCH', apiParams, clientConfig);
 
     /**
      * Creates a Step. The returned Step will have the id set. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the step is too large (more than 10Mib) - NOT_FOUND - if the containing Execution does not exist
@@ -173,62 +229,6 @@ class Toolresults {
      */
     this.projects.histories.executions.steps.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}', 'GET', apiParams, clientConfig);
 
-    /**
-     * Publish xml files to an existing Step. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal, e.g. try to upload a duplicate xml file or a file too large. - NOT_FOUND - if the containing Execution does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.publishXunitXmlFiles = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}:publishXunitXmlFiles', 'POST', apiParams, clientConfig);
-
-    /**
-     * Lists Steps for a given Execution. The steps are sorted by creation_time in descending order. The step_id key will be used to order the steps with the same creation_time. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if an argument in the request happens to be invalid; e.g. if an attempt is made to list the children of a nonexistent Step - NOT_FOUND - if the containing Execution does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {integer} apiParams.pageSize - The maximum number of Steps to fetch. Default value: 25. The server will use this default if the field is not set or has a value of 0. Optional.
-     * @param {string} apiParams.pageToken - A continuation token to resume the query at the next item. Optional.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps', 'GET', apiParams, clientConfig);
-
-    /**
-     * Retrieves a PerfMetricsSummary. May return any of the following error code(s): - NOT_FOUND - The specified PerfMetricsSummary does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A tool results execution ID.
-     * @param {string} apiParams.historyId - (Required) A tool results history ID.
-     * @param {string} apiParams.projectId - (Required) The cloud project
-     * @param {string} apiParams.stepId - (Required) A tool results step ID.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.getPerfMetricsSummary = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfMetricsSummary', 'GET', apiParams, clientConfig);
-
-    /**
-     * Updates an existing Step with the supplied partial entity. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write project - INVALID_ARGUMENT - if the request is malformed - FAILED_PRECONDITION - if the requested state transition is illegal (e.g try to upload a duplicate xml file), if the updated step is too large (more than 10Mib) - NOT_FOUND - if the containing Execution does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A Execution id. Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.requestId - A unique request ID for server to detect duplicated requests. For example, a UUID. Optional, but strongly recommended.
-     * @param {string} apiParams.stepId - (Required) A Step id. Required.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}', 'PATCH', apiParams, clientConfig);
-
     this.projects.histories.executions.steps.perfMetricsSummary = {};
 
     /**
@@ -244,6 +244,37 @@ class Toolresults {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.histories.executions.steps.perfMetricsSummary.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfMetricsSummary', 'POST', apiParams, clientConfig);
+
+    this.projects.histories.executions.steps.testCases = {};
+
+    /**
+     * Lists Test Cases attached to a Step. Experimental test cases API. Still in active development. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing Step does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A Execution id Required.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {integer} apiParams.pageSize - The maximum number of TestCases to fetch. Default value: 100. The server will use this default if the field is not set or has a value of 0. Optional.
+     * @param {string} apiParams.pageToken - A continuation token to resume the query at the next item. Optional.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.steps.testCases.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases', 'GET', apiParams, clientConfig);
+
+    /**
+     * Gets details of a Test Case for a Step. Experimental test cases API. Still in active development. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing Test Case does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A Execution id Required.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
+     * @param {string} apiParams.testCaseId - (Required) A Test Case id. Required.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.steps.testCases.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases/{testCaseId}', 'GET', apiParams, clientConfig);
 
     this.projects.histories.executions.steps.thumbnails = {};
 
@@ -279,20 +310,6 @@ class Toolresults {
     this.projects.histories.executions.steps.perfSampleSeries.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries/{sampleSeriesId}', 'GET', apiParams, clientConfig);
 
     /**
-     * Creates a PerfSampleSeries. May return any of the following error code(s): - ALREADY_EXISTS - PerfMetricSummary already exists for the given Step - NOT_FOUND - The containing Step does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A tool results execution ID.
-     * @param {string} apiParams.historyId - (Required) A tool results history ID.
-     * @param {string} apiParams.projectId - (Required) The cloud project
-     * @param {string} apiParams.stepId - (Required) A tool results step ID.
-     * @param {object} apiParams.requestBody - The request body.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.perfSampleSeries.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries', 'POST', apiParams, clientConfig);
-
-    /**
      * Lists PerfSampleSeries for a given Step. The request provides an optional filter which specifies one or more PerfMetricsType to include in the result; if none returns all. The resulting PerfSampleSeries are sorted by ids. May return any of the following canonical error codes: - NOT_FOUND - The containing Step does not exist
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.executionId - (Required) A tool results execution ID.
@@ -305,6 +322,20 @@ class Toolresults {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.histories.executions.steps.perfSampleSeries.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries', 'GET', apiParams, clientConfig);
+
+    /**
+     * Creates a PerfSampleSeries. May return any of the following error code(s): - ALREADY_EXISTS - PerfMetricSummary already exists for the given Step - NOT_FOUND - The containing Step does not exist
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) A tool results execution ID.
+     * @param {string} apiParams.historyId - (Required) A tool results history ID.
+     * @param {string} apiParams.projectId - (Required) The cloud project
+     * @param {string} apiParams.stepId - (Required) A tool results step ID.
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.steps.perfSampleSeries.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries', 'POST', apiParams, clientConfig);
 
     this.projects.histories.executions.steps.perfSampleSeries.samples = {};
 
@@ -339,37 +370,6 @@ class Toolresults {
      */
     this.projects.histories.executions.steps.perfSampleSeries.samples.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/perfSampleSeries/{sampleSeriesId}/samples', 'GET', apiParams, clientConfig);
 
-    this.projects.histories.executions.steps.testCases = {};
-
-    /**
-     * Gets details of a Test Case for a Step. Experimental test cases API. Still in active development. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing Test Case does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A Execution id Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
-     * @param {string} apiParams.testCaseId - (Required) A Test Case id. Required.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.testCases.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases/{testCaseId}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Lists Test Cases attached to a Step. Experimental test cases API. Still in active development. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to write to project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the containing Step does not exist
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) A Execution id Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {integer} apiParams.pageSize - The maximum number of TestCases to fetch. Default value: 100. The server will use this default if the field is not set or has a value of 0. Optional.
-     * @param {string} apiParams.pageToken - A continuation token to resume the query at the next item. Optional.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {string} apiParams.stepId - (Required) A Step id. Note: This step must include a TestExecutionStep. Required.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.steps.testCases.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/steps/{stepId}/testCases', 'GET', apiParams, clientConfig);
-
     this.projects.histories.executions.environments = {};
 
     /**
@@ -402,6 +402,18 @@ class Toolresults {
     this.projects.histories.executions.clusters = {};
 
     /**
+     * Lists Screenshot Clusters Returns the list of screenshot clusters corresponding to an execution. Screenshot clusters are created after the execution is finished. Clusters are created from a set of screenshots. Between any two screenshots, a matching score is calculated based off their metadata that determines how similar they are. Screenshots are placed in the cluster that has screens which have the highest matching scores.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.executionId - (Required) An Execution id. Required.
+     * @param {string} apiParams.historyId - (Required) A History id. Required.
+     * @param {string} apiParams.projectId - (Required) A Project id. Required.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.projects.histories.executions.clusters.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/clusters', 'GET', apiParams, clientConfig);
+
+    /**
      * Retrieves a single screenshot cluster by its ID
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.clusterId - (Required) A Cluster id Required.
@@ -413,18 +425,6 @@ class Toolresults {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.projects.histories.executions.clusters.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/clusters/{clusterId}', 'GET', apiParams, clientConfig);
-
-    /**
-     * Lists Screenshot Clusters Returns the list of screenshot clusters corresponding to an execution. Screenshot clusters are created after the execution is finished. Clusters are created from a set of screenshots. Between any two screenshots, a matching score is calculated based off their metadata that determines how similar they are. Screenshots are placed in the cluster that has screens which have the highest matching scores.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.executionId - (Required) An Execution id. Required.
-     * @param {string} apiParams.historyId - (Required) A History id. Required.
-     * @param {string} apiParams.projectId - (Required) A Project id. Required.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.projects.histories.executions.clusters.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('toolresults/v1beta3/projects/{projectId}/histories/{historyId}/executions/{executionId}/clusters', 'GET', apiParams, clientConfig);
   }
 
 /**
