@@ -19,33 +19,9 @@ class Webcontentpublisher {
     this._servicePath = '';
 
 
-    this.publications = {};
-
-    /**
-     * Checks if a user is eligible for free article access.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.httpReferrer - Required. The HTTP referrer.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the publication. Format: publications/{publication_id}
-     * @param {string} apiParams.uri - Required. The URI of the content.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.publications.checkFreeAccess = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:checkFreeAccess', 'GET', apiParams, clientConfig);
-
     this.organizations = {};
 
     this.organizations.publications = {};
-
-    /**
-     * Gets a publication.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the publication to retrieve. Format: `organizations/{organization}/publications/{publication}`.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.organizations.publications.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     /**
      * Updates a publication.
@@ -72,12 +48,33 @@ class Webcontentpublisher {
     this.organizations.publications.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/publications', 'POST', apiParams, clientConfig);
 
     /**
+     * Retrieves the catalog of predefined survey questions and answer choices available for a publication.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.languageCode - Optional. The BCP-47 language code (e.g., "en-US", "es-419") to override the publication's configured primary language.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the survey question catalog to retrieve. Format: `organizations/{organization}/publications/{publication}/surveyQuestionCatalog`.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.organizations.publications.getSurveyQuestionCatalog = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
+     * Gets a publication.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the publication to retrieve. Format: `organizations/{organization}/publications/{publication}`.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.organizations.publications.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    /**
      * Lists publications.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.filter - Optional. A filter expression to filter the publications returned.
      * @param {integer} apiParams.pageSize - Optional. The maximum number of publications to return. The service may return fewer than this value. If unspecified, at most 50 publications will be returned.
      * @param {string} apiParams.pageToken - Optional. A page token, received from a previous `ListPublications` call, to retrieve the next page.
-     * @param {string} apiParams.parent - (Required) Required. The parent organization whose publications to list. Format: `organizations/{organization}`.
+     * @param {string} apiParams.parent - (Required) Required. The parent organization whose publications to list, or "organizations/-" for all organizations a user has access to. Format: `organizations/{organization}`.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
@@ -87,14 +84,16 @@ class Webcontentpublisher {
     this.organizations.publications.ctas = {};
 
     /**
-     * Gets a CTA.
+     * Updates a CTA.
      * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. The resource name of the CTA to retrieve. Format: `organizations/{organization}/publications/{publication}/ctas/{cta}`.
+     * @param {string} apiParams.name - (Required) Identifier. The resource name of the Cta. Format: organizations/{organization}/publications/{publication}/ctas/{cta}
+     * @param {string} apiParams.updateMask - Optional. The list of fields to update.
+     * @param {object} apiParams.requestBody - The request body.
      * @param {object} [clientConfig] - Optional client-side configuration.
      * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
-    this.organizations.publications.ctas.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.organizations.publications.ctas.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
 
     /**
      * Creates a CTA.
@@ -119,6 +118,56 @@ class Webcontentpublisher {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.organizations.publications.ctas.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/ctas', 'GET', apiParams, clientConfig);
+
+    /**
+     * Gets a CTA.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the CTA to retrieve. Format: `organizations/{organization}/publications/{publication}/ctas/{cta}`.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.organizations.publications.ctas.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.users = {};
+
+    /**
+     * Returns user tokens mapped to their canonical domains for all publications the authenticated user is entitled to.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the user to generate tokens for. Format: users/{user}
+     * @param {object} apiParams.requestBody - The request body.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.users.generatePlatformSiteTokens = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:generatePlatformSiteTokens', 'POST', apiParams, clientConfig);
+
+    this.publications = {};
+
+    /**
+     * Checks if a user is eligible for free article access.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.httpReferrer - Required. The HTTP referrer.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the publication. Format: publications/{publication}
+     * @param {string} apiParams.uri - Required. The URI of the content.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.publications.checkFreeAccess = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:checkFreeAccess', 'GET', apiParams, clientConfig);
+
+    /**
+     * Checks if a reader has active program access.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.canonicalUrl - Required. The canonical `https://` URL of the article being accessed, matching the `` element on the rendered page. When calling the REST `GET` endpoint directly without a client library, callers must percent-encode the `canonicalUrl` query parameter; the service URL-decodes it automatically.
+     * @param {string} apiParams.name - (Required) Required. The resource name of the publication. Format: publications/{publication}
+     * @param {string} apiParams.productId - Required. The specific product ID being accessed.
+     * @param {string} apiParams.swgUserToken - Required. The encrypted site token string received from the Chrome HTTP header.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.publications.checkProgramAccess = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:checkProgramAccess', 'GET', apiParams, clientConfig);
   }
 
 /**
