@@ -4,8 +4,8 @@ Auto-generated client library for using the **Data Portability API (version: v1)
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:00:21 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:00:21 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:06:47 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:06:47 GMT
 - **Created:** Sun, 20 Jul 2025 16:25:26 GMT
 
 
@@ -26,15 +26,6 @@ Revokes OAuth tokens and resets exhausted scopes for a user/project pair. This m
 
 ### `archiveJobs`
 
-#### `archiveJobs.cancel()`
-
-Cancels a Portability Archive job.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The Archive job ID you're canceling. This is returned by the InitiatePortabilityArchive response. The format is: archiveJobs/{archive_job}. Canceling is only executed if the job is in progress. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `archiveJobs.getPortabilityArchiveState()`
 
 Retrieves the state of an Archive job for the Portability API.
@@ -50,6 +41,15 @@ Retries a failed Portability Archive job.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The Archive job ID you're retrying. This is returned by the InitiatePortabilityArchiveResponse. Retrying is only executed if the initial job failed. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `archiveJobs.cancel()`
+
+Cancels a Portability Archive job.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The Archive job ID you're canceling. This is returned by the InitiatePortabilityArchive response. The format is: archiveJobs/{archive_job}. Canceling is only executed if the job is in progress. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `portabilityArchive`
