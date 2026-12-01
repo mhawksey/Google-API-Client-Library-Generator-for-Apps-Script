@@ -4,8 +4,8 @@ Auto-generated client library for using the **Colab API (version: v1beta)** in G
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:49:54 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:49:54 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:56:19 GMT
+- **Last Modified:** Tue, 01 Dec 2026 00:56:19 GMT
 - **Created:** Sun, 15 Nov 2026 15:49:54 GMT
 
 
@@ -16,13 +16,6 @@ Auto-generated client library for using the **Colab API (version: v1beta)** in G
 
 ### `runtimes`
 
-#### `runtimes.list()`
-
-Lists Colab runtimes assigned to the requesting user.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-
 #### `runtimes.delete()`
 
 Deletes a Colab runtime assignment. **Best Practices:** - Avoid deleting runtimes unless necessary. Reuse runtimes for efficiency. - Open a new Jupyter session on an existing runtime for state isolation.
@@ -31,6 +24,13 @@ Deletes a Colab runtime assignment. **Best Practices:** - Avoid deleting runtime
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The name of the runtime to unassign. Format: `runtimes/{runtime_id}`. |
 | `params.allowMissing` | `boolean` | No | Optional. If set to `true`, and the runtime is not found, the request will succeed but no action will be taken on the server. |
+
+#### `runtimes.list()`
+
+Lists Colab runtimes assigned to the requesting user.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 
 #### `runtimes.get()`
 
@@ -46,8 +46,8 @@ Creates a Colab runtime assignment. When runtime creation is refused with a [`FA
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.requestId` | `string` | No | Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. |
 | `params.runtimeId` | `string` | No | Optional. A unique identifier for the runtime. If not supplied, a random ID will be generated. If a runtime with the given ID owned by the requesting user already exists, a completed Operation with an [`ALREADY_EXISTS` (code: 6)](https://github.com/googleapis/googleapis/blob/437254f595a380cd9323111700ce0fcf9d6d2c21/google/rpc/code.proto#L84) error will be returned. See [AIP-133](https://google.aip.dev/133#user-specified-ids) for more details. The ID must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034), specifically: - 1 to 63 characters - Lower-case letters, digits, and hyphens - Start with a letter - End with a letter or digit |
+| `params.requestId` | `string` | No | Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `v1beta`
