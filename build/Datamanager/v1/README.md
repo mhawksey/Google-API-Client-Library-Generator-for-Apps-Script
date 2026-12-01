@@ -4,8 +4,8 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:59:45 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:59:45 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:06:11 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:06:11 GMT
 - **Created:** Sat, 01 Nov 2025 00:35:17 GMT
 
 
@@ -14,47 +14,19 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 
 ## API Reference
 
-### `adEvents`
-
-#### `adEvents.ingest()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
 ### `accountTypes`
 
 ### `accountTypes.accounts`
-
-### `accountTypes.accounts.partnerLinks`
-
-#### `accountTypes.accounts.partnerLinks.create()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.parent` | `string` | Yes |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `accountTypes.accounts.partnerLinks.delete()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `accountTypes.accounts.partnerLinks.search()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.filter` | `string` | No |  |
-| `params.pageToken` | `string` | No |  |
-| `params.pageSize` | `integer` | No |  |
-| `params.parent` | `string` | Yes |  |
 
 ### `accountTypes.accounts.userListGlobalLicenses`
 
 #### `accountTypes.accounts.userListGlobalLicenses.list()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes |  |
-| `params.filter` | `string` | No |  |
 | `params.pageSize` | `integer` | No |  |
+| `params.parent` | `string` | Yes |  |
 | `params.pageToken` | `string` | No |  |
+| `params.filter` | `string` | No |  |
 
 #### `accountTypes.accounts.userListGlobalLicenses.get()`
 | Parameter | Type | Required | Description |
@@ -64,8 +36,8 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 #### `accountTypes.accounts.userListGlobalLicenses.patch()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes |  |
 | `params.updateMask` | `string` | No |  |
+| `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accountTypes.accounts.userListGlobalLicenses.create()`
@@ -79,10 +51,10 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 #### `accountTypes.accounts.userListGlobalLicenses.userListGlobalLicenseCustomerInfos.list()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageToken` | `string` | No |  |
-| `params.pageSize` | `integer` | No |  |
-| `params.filter` | `string` | No |  |
 | `params.parent` | `string` | Yes |  |
+| `params.filter` | `string` | No |  |
+| `params.pageSize` | `integer` | No |  |
+| `params.pageToken` | `string` | No |  |
 
 ### `accountTypes.accounts.insights`
 
@@ -94,21 +66,27 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 
 ### `accountTypes.accounts.userLists`
 
-#### `accountTypes.accounts.userLists.patch()`
+#### `accountTypes.accounts.userLists.delete()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.validateOnly` | `boolean` | No |  |
+| `params.name` | `string` | Yes |  |
+
+#### `accountTypes.accounts.userLists.patch()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 | `params.updateMask` | `string` | No |  |
 | `params.name` | `string` | Yes |  |
+| `params.validateOnly` | `boolean` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accountTypes.accounts.userLists.list()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageToken` | `string` | No |  |
 | `params.filter` | `string` | No |  |
 | `params.pageSize` | `integer` | No |  |
 | `params.parent` | `string` | Yes |  |
+| `params.pageToken` | `string` | No |  |
 
 #### `accountTypes.accounts.userLists.create()`
 | Parameter | Type | Required | Description |
@@ -117,13 +95,35 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 | `params.validateOnly` | `boolean` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accountTypes.accounts.userLists.delete()`
+#### `accountTypes.accounts.userLists.get()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
-| `params.validateOnly` | `boolean` | No |  |
 
-#### `accountTypes.accounts.userLists.get()`
+### `accountTypes.accounts.userListDirectLicenses`
+
+#### `accountTypes.accounts.userListDirectLicenses.list()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageSize` | `integer` | No |  |
+| `params.pageToken` | `string` | No |  |
+| `params.filter` | `string` | No |  |
+| `params.parent` | `string` | Yes |  |
+
+#### `accountTypes.accounts.userListDirectLicenses.create()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.parent` | `string` | Yes |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accountTypes.accounts.userListDirectLicenses.patch()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `accountTypes.accounts.userListDirectLicenses.get()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -133,40 +133,50 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 #### `accountTypes.accounts.reports.retrievePartnerMatchReport()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageToken` | `string` | No |  |
-| `params.parent` | `string` | Yes |  |
-| `params.pageSize` | `integer` | No |  |
-| `params.startDate` | `string` | No |  |
 | `params.currencyCode` | `string` | No |  |
-| `params.endDate` | `string` | No |  |
 | `params.filter` | `string` | No |  |
+| `params.pageToken` | `string` | No |  |
+| `params.endDate` | `string` | No |  |
+| `params.parent` | `string` | Yes |  |
+| `params.startDate` | `string` | No |  |
+| `params.pageSize` | `integer` | No |  |
 
-### `accountTypes.accounts.userListDirectLicenses`
+### `accountTypes.accounts.partnerLinks`
 
-#### `accountTypes.accounts.userListDirectLicenses.get()`
+#### `accountTypes.accounts.partnerLinks.delete()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `accountTypes.accounts.userListDirectLicenses.create()`
+#### `accountTypes.accounts.partnerLinks.create()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.parent` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accountTypes.accounts.userListDirectLicenses.list()`
+#### `accountTypes.accounts.partnerLinks.search()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes |  |
-| `params.pageToken` | `string` | No |  |
 | `params.filter` | `string` | No |  |
+| `params.parent` | `string` | Yes |  |
 | `params.pageSize` | `integer` | No |  |
+| `params.pageToken` | `string` | No |  |
 
-#### `accountTypes.accounts.userListDirectLicenses.patch()`
+### `audienceMembers`
+
+#### `audienceMembers.remove()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `audienceMembers.removeAll()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `audienceMembers.ingest()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `requestStatus`
@@ -176,38 +186,28 @@ Auto-generated client library for using the **Data Manager API (version: v1)** i
 |---|---|---|---|
 | `params.requestId` | `string` | No |  |
 
-### `events`
+### `adEvents`
 
-#### `events.ingest()`
+#### `adEvents.ingest()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
 ### `users`
 
-#### `users.remove()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `users.ingest()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-### `audienceMembers`
-
-#### `audienceMembers.ingest()`
+#### `users.remove()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `audienceMembers.remove()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
+### `events`
 
-#### `audienceMembers.removeAll()`
+#### `events.ingest()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.requestBody` | `object` | Yes | The request body. |
