@@ -4,7 +4,7 @@ Auto-generated client library for using the **My Business Notifications API (ver
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:38:38 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:45:57 GMT
 - **Last Modified:** Fri, 01 May 2026 00:14:38 GMT
 - **Created:** Sun, 20 Jul 2025 16:43:34 GMT
 
