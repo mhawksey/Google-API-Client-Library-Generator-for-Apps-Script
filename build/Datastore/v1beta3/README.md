@@ -4,8 +4,8 @@ Auto-generated client library for using the **Cloud Datastore API (version: v1be
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:00:36 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:00:36 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:07:02 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:07:02 GMT
 - **Created:** Sun, 20 Jul 2025 16:25:36 GMT
 
 
@@ -15,15 +15,6 @@ Auto-generated client library for using the **Cloud Datastore API (version: v1be
 ## API Reference
 
 ### `projects`
-
-#### `projects.lookup()`
-
-Looks up entities by key.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.projectId` | `string` | Yes | Required. The ID of the project against which to make the request. |
-| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.reserveIds()`
 
@@ -52,9 +43,9 @@ Rolls back a transaction.
 | `params.projectId` | `string` | Yes | Required. The ID of the project against which to make the request. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.beginTransaction()`
+#### `projects.allocateIds()`
 
-Begins a new transaction.
+Allocates IDs for the given keys, which is useful for referencing an entity before it is inserted.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -79,9 +70,18 @@ Commits a transaction, optionally creating, deleting or modifying some entities.
 | `params.projectId` | `string` | Yes | Required. The ID of the project against which to make the request. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.allocateIds()`
+#### `projects.beginTransaction()`
 
-Allocates IDs for the given keys, which is useful for referencing an entity before it is inserted.
+Begins a new transaction.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.projectId` | `string` | Yes | Required. The ID of the project against which to make the request. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.lookup()`
+
+Looks up entities by key.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
