@@ -19,38 +19,38 @@ class Mybusinessbusinessinformation {
     this._servicePath = '';
 
 
-    this.chains = {};
-    this.chains.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.chains.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/chains:search', 'GET', apiParams, clientConfig);
-
-    this.attributes = {};
-    this.attributes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/attributes', 'GET', apiParams, clientConfig);
-
     this.googleLocations = {};
     this.googleLocations.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/googleLocations:search', 'POST', apiParams, clientConfig);
 
-    this.accounts = {};
-
-    this.accounts.locations = {};
-    this.accounts.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/locations', 'GET', apiParams, clientConfig);
-    this.accounts.locations.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/locations', 'POST', apiParams, clientConfig);
+    this.chains = {};
+    this.chains.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.chains.search = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/chains:search', 'GET', apiParams, clientConfig);
 
     this.categories = {};
     this.categories.batchGet = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/categories:batchGet', 'GET', apiParams, clientConfig);
     this.categories.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/categories', 'GET', apiParams, clientConfig);
 
     this.locations = {};
-    this.locations.getGoogleUpdated = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getGoogleUpdated', 'GET', apiParams, clientConfig);
-    this.locations.getExtended = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getExtended', 'GET', apiParams, clientConfig);
-    this.locations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-    this.locations.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
     this.locations.getAttributes = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.locations.getExtended = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getExtended', 'GET', apiParams, clientConfig);
     this.locations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.locations.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
+    this.locations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
     this.locations.updateAttributes = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'PATCH', apiParams, clientConfig);
+    this.locations.getGoogleUpdated = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getGoogleUpdated', 'GET', apiParams, clientConfig);
 
     this.locations.attributes = {};
     this.locations.attributes.getExtended = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getExtended', 'GET', apiParams, clientConfig);
     this.locations.attributes.getGoogleUpdated = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:getGoogleUpdated', 'GET', apiParams, clientConfig);
+
+    this.attributes = {};
+    this.attributes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/attributes', 'GET', apiParams, clientConfig);
+
+    this.accounts = {};
+
+    this.accounts.locations = {};
+    this.accounts.locations.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/locations', 'POST', apiParams, clientConfig);
+    this.accounts.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/locations', 'GET', apiParams, clientConfig);
   }
 
 /**
