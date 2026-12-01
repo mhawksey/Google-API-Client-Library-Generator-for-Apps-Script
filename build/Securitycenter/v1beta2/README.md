@@ -4,8 +4,8 @@ Auto-generated client library for using the **Security Command Center API (versi
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:53:28 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:53:28 GMT
+- **Last Checked:** Tue, 01 Dec 2026 02:06:13 GMT
+- **Last Modified:** Tue, 01 Dec 2026 02:06:13 GMT
 - **Created:** Sun, 20 Jul 2025 16:53:50 GMT
 
 
@@ -16,7 +16,43 @@ Auto-generated client library for using the **Security Command Center API (versi
 
 ### `organizations`
 
-#### `organizations.getSubscription()`
+#### `organizations.getVirtualMachineThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `organizations.updateWebSecurityScannerSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `organizations.updateContainerThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `organizations.getContainerThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `organizations.getSecurityCenterSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `organizations.updateVirtualMachineThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `organizations.getEventThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -28,36 +64,29 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.updateMask` | `string` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `organizations.updateWebSecurityScannerSettings()`
+#### `organizations.getSubscription()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
+
+#### `organizations.updateRapidVulnerabilityDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 | `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `organizations.getWebSecurityScannerSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
 | `params.name` | `string` | Yes |  |
-
-#### `organizations.getContainerThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `organizations.getVirtualMachineThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `organizations.updateContainerThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `organizations.getRapidVulnerabilityDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `organizations.getSecurityHealthAnalyticsSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `organizations.getWebSecurityScannerSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -69,38 +98,25 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `organizations.getEventThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `organizations.updateRapidVulnerabilityDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `organizations.updateVirtualMachineThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.updateMask` | `string` | No |  |
-| `params.name` | `string` | Yes |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `organizations.getSecurityHealthAnalyticsSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `organizations.getSecurityCenterSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
 ### `organizations.containerThreatDetectionSettings`
 
 #### `organizations.containerThreatDetectionSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+
+### `organizations.securityHealthAnalyticsSettings`
+
+#### `organizations.securityHealthAnalyticsSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+
+### `organizations.webSecurityScannerSettings`
+
+#### `organizations.webSecurityScannerSettings.calculate()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -129,42 +145,28 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.name` | `string` | Yes |  |
 | `params.showEligibleModulesOnly` | `boolean` | No |  |
 
-### `organizations.securityHealthAnalyticsSettings`
-
-#### `organizations.securityHealthAnalyticsSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
-
-### `organizations.webSecurityScannerSettings`
-
-#### `organizations.webSecurityScannerSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
-
 ### `folders`
 
-#### `folders.getContainerThreatDetectionSettings()`
+#### `folders.getSecurityHealthAnalyticsSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `folders.updateEventThreatDetectionSettings()`
+#### `folders.updateSecurityHealthAnalyticsSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.updateMask` | `string` | No |  |
 | `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `folders.getEventThreatDetectionSettings()`
+#### `folders.updateRapidVulnerabilityDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
 
-#### `folders.getSecurityCenterSettings()`
+#### `folders.getEventThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -179,18 +181,11 @@ Auto-generated client library for using the **Security Command Center API (versi
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `folders.updateWebSecurityScannerSettings()`
+#### `folders.updateEventThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.name` | `string` | Yes |  |
 | `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `folders.updateContainerThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
 | `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
 #### `folders.updateVirtualMachineThreatDetectionSettings()`
@@ -205,40 +200,29 @@ Auto-generated client library for using the **Security Command Center API (versi
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `folders.updateRapidVulnerabilityDetectionSettings()`
+#### `folders.getSecurityCenterSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.updateMask` | `string` | No |  |
 | `params.name` | `string` | Yes |  |
+
+#### `folders.getContainerThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `folders.updateContainerThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `folders.updateSecurityHealthAnalyticsSettings()`
+#### `folders.updateWebSecurityScannerSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 | `params.updateMask` | `string` | No |  |
 | `params.requestBody` | `object` | Yes | The request body. |
-
-#### `folders.getSecurityHealthAnalyticsSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-### `folders.securityHealthAnalyticsSettings`
-
-#### `folders.securityHealthAnalyticsSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
-| `params.name` | `string` | Yes |  |
-
-### `folders.virtualMachineThreatDetectionSettings`
-
-#### `folders.virtualMachineThreatDetectionSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
 
 ### `folders.rapidVulnerabilityDetectionSettings`
 
@@ -246,14 +230,6 @@ Auto-generated client library for using the **Security Command Center API (versi
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
-
-### `folders.containerThreatDetectionSettings`
-
-#### `folders.containerThreatDetectionSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
 
 ### `folders.webSecurityScannerSettings`
 
@@ -271,6 +247,30 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.name` | `string` | Yes |  |
 | `params.showEligibleModulesOnly` | `boolean` | No |  |
 
+### `folders.securityHealthAnalyticsSettings`
+
+#### `folders.securityHealthAnalyticsSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+| `params.name` | `string` | Yes |  |
+
+### `folders.virtualMachineThreatDetectionSettings`
+
+#### `folders.virtualMachineThreatDetectionSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+| `params.name` | `string` | Yes |  |
+
+### `folders.containerThreatDetectionSettings`
+
+#### `folders.containerThreatDetectionSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+
 ### `projects`
 
 #### `projects.getEventThreatDetectionSettings()`
@@ -278,22 +278,31 @@ Auto-generated client library for using the **Security Command Center API (versi
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `projects.getSecurityHealthAnalyticsSettings()`
+#### `projects.updateRapidVulnerabilityDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
+| `params.updateMask` | `string` | No |  |
+| `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.getVirtualMachineThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `projects.updateWebSecurityScannerSettings()`
+#### `projects.updateContainerThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.updateMask` | `string` | No |  |
 | `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.updateVirtualMachineThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.updateMask` | `string` | No |  |
+| `params.name` | `string` | Yes |  |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.getVirtualMachineThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
 
 #### `projects.updateSecurityHealthAnalyticsSettings()`
 | Parameter | Type | Required | Description |
@@ -302,12 +311,12 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `projects.getWebSecurityScannerSettings()`
+#### `projects.getSecurityHealthAnalyticsSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `projects.updateContainerThreatDetectionSettings()`
+#### `projects.updateWebSecurityScannerSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -324,25 +333,6 @@ Auto-generated client library for using the **Security Command Center API (versi
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `projects.updateVirtualMachineThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.getSecurityCenterSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-
-#### `projects.updateRapidVulnerabilityDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `projects.updateEventThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -350,41 +340,67 @@ Auto-generated client library for using the **Security Command Center API (versi
 | `params.name` | `string` | Yes |  |
 | `params.requestBody` | `object` | Yes | The request body. |
 
+#### `projects.getWebSecurityScannerSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
+#### `projects.getSecurityCenterSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+
 ### `projects.locations`
 
 ### `projects.locations.clusters`
+
+#### `projects.locations.clusters.updateContainerThreatDetectionSettings()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.updateMask` | `string` | No |  |
+| `params.name` | `string` | Yes |  |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `projects.locations.clusters.getContainerThreatDetectionSettings()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
 
-#### `projects.locations.clusters.updateContainerThreatDetectionSettings()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.updateMask` | `string` | No |  |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 ### `projects.locations.clusters.containerThreatDetectionSettings`
 
 #### `projects.locations.clusters.containerThreatDetectionSettings.calculate()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
 | `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
 
-### `projects.virtualMachineThreatDetectionSettings`
+### `projects.eventThreatDetectionSettings`
 
-#### `projects.virtualMachineThreatDetectionSettings.calculate()`
+#### `projects.eventThreatDetectionSettings.calculate()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
 | `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
 
 ### `projects.containerThreatDetectionSettings`
 
 #### `projects.containerThreatDetectionSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+
+### `projects.webSecurityScannerSettings`
+
+#### `projects.webSecurityScannerSettings.calculate()`
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes |  |
+| `params.showEligibleModulesOnly` | `boolean` | No |  |
+
+### `projects.virtualMachineThreatDetectionSettings`
+
+#### `projects.virtualMachineThreatDetectionSettings.calculate()`
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
@@ -396,22 +412,6 @@ Auto-generated client library for using the **Security Command Center API (versi
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes |  |
-
-### `projects.webSecurityScannerSettings`
-
-#### `projects.webSecurityScannerSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
-| `params.name` | `string` | Yes |  |
-
-### `projects.eventThreatDetectionSettings`
-
-#### `projects.eventThreatDetectionSettings.calculate()`
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes |  |
-| `params.showEligibleModulesOnly` | `boolean` | No |  |
 
 ### `projects.securityHealthAnalyticsSettings`
 
