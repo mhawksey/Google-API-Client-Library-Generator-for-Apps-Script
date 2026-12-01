@@ -4,8 +4,8 @@ Auto-generated client library for using the **Merchant API (version: conversions
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:30:53 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:30:53 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:37:59 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:37:59 GMT
 - **Created:** Sun, 31 Aug 2025 23:43:18 GMT
 
 
@@ -18,14 +18,16 @@ Auto-generated client library for using the **Merchant API (version: conversions
 
 ### `accounts.conversionSources`
 
-#### `accounts.conversionSources.create()`
+#### `accounts.conversionSources.list()`
 
-Creates a new conversion source.
+Retrieves the list of conversion sources the caller has access to.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes | Required. The merchant account that will own the new conversion source. Format: `accounts/{account}` |
-| `params.requestBody` | `object` | Yes | The request body. |
+| `params.pageToken` | `string` | No | Optional. Page token. |
+| `params.parent` | `string` | Yes | Required. The merchant account who owns the collection of conversion sources. Format: `accounts/{account}` |
+| `params.showDeleted` | `boolean` | No | Optional. Show deleted (archived) conversion sources. By default, deleted conversion sources are not returned. |
+| `params.pageSize` | `integer` | No | Optional. The maximum number of conversion sources to return in a page. If no `page_size` is specified, `100` is used as the default value. The maximum value is `200`. Values above `200` will be coerced to `200`. Regardless of pagination, at most `200` conversion sources are returned in total. |
 
 #### `accounts.conversionSources.delete()`
 
@@ -34,14 +36,6 @@ Archives an existing conversion source. If the conversion source is a Merchant C
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The name of the conversion source to be deleted. Format: `accounts/{account}/conversionSources/{conversion_source}` |
-
-#### `accounts.conversionSources.get()`
-
-Fetches a conversion source.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The name of the conversion source to be fetched. Format: `accounts/{account}/conversionSources/{conversion_source}` |
 
 #### `accounts.conversionSources.undelete()`
 
@@ -52,16 +46,22 @@ Re-enables an archived conversion source. Only Available for Merchant Center Des
 | `params.name` | `string` | Yes | Required. The name of the conversion source to be undeleted. Format: `accounts/{account}/conversionSources/{conversion_source}` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `accounts.conversionSources.list()`
+#### `accounts.conversionSources.get()`
 
-Retrieves the list of conversion sources the caller has access to.
+Fetches a conversion source.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.pageSize` | `integer` | No | Optional. The maximum number of conversion sources to return in a page. If no `page_size` is specified, `100` is used as the default value. The maximum value is `200`. Values above `200` will be coerced to `200`. Regardless of pagination, at most `200` conversion sources are returned in total. |
-| `params.parent` | `string` | Yes | Required. The merchant account who owns the collection of conversion sources. Format: `accounts/{account}` |
-| `params.showDeleted` | `boolean` | No | Optional. Show deleted (archived) conversion sources. By default, deleted conversion sources are not returned. |
-| `params.pageToken` | `string` | No | Optional. Page token. |
+| `params.name` | `string` | Yes | Required. The name of the conversion source to be fetched. Format: `accounts/{account}/conversionSources/{conversion_source}` |
+
+#### `accounts.conversionSources.create()`
+
+Creates a new conversion source.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.parent` | `string` | Yes | Required. The merchant account that will own the new conversion source. Format: `accounts/{account}` |
+| `params.requestBody` | `object` | Yes | The request body. |
 
 #### `accounts.conversionSources.patch()`
 
