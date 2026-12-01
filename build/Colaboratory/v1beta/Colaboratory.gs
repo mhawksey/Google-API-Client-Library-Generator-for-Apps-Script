@@ -20,8 +20,8 @@ class Colaboratory {
 
 
     this.runtimes = {};
-    this.runtimes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/runtimes', 'GET', apiParams, clientConfig);
     this.runtimes.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/{+name}', 'DELETE', apiParams, clientConfig);
+    this.runtimes.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/runtimes', 'GET', apiParams, clientConfig);
     this.runtimes.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/{+name}', 'GET', apiParams, clientConfig);
     this.runtimes.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1beta/runtimes', 'POST', apiParams, clientConfig);
 
