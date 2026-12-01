@@ -22,16 +22,6 @@ class Mybusinessverifications {
     this.locations = {};
 
     /**
-     * Gets the VoiceOfMerchant state.
-     * @param {object} apiParams - The parameters for the API request.
-     * @param {string} apiParams.name - (Required) Required. Resource name of the location.
-     * @param {object} [clientConfig] - Optional client-side configuration.
-     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
-     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
-     */
-    this.locations.getVoiceOfMerchantState = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/VoiceOfMerchantState', 'GET', apiParams, clientConfig);
-
-    /**
      * Starts the verification process for a location.
      * @param {object} apiParams - The parameters for the API request.
      * @param {string} apiParams.name - (Required) Required. Resource name of the location to verify.
@@ -52,6 +42,16 @@ class Mybusinessverifications {
      * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
      */
     this.locations.fetchVerificationOptions = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+location}:fetchVerificationOptions', 'POST', apiParams, clientConfig);
+
+    /**
+     * Gets the VoiceOfMerchant state.
+     * @param {object} apiParams - The parameters for the API request.
+     * @param {string} apiParams.name - (Required) Required. Resource name of the location.
+     * @param {object} [clientConfig] - Optional client-side configuration.
+     * @param {string} [clientConfig.responseType] - The expected response type. Setting to 'blob' returns the raw file content. Omit for JSON.
+     * @return {Promise<object>} A Promise that resolves with the response object. The response payload is in the `data` property, which will be a JSON object or a Blob.
+     */
+    this.locations.getVoiceOfMerchantState = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/VoiceOfMerchantState', 'GET', apiParams, clientConfig);
 
     this.locations.verifications = {};
 
