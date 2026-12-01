@@ -25,11 +25,11 @@ class Integrations {
     this.projects.locations.generateIntegration = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateIntegration', 'POST', apiParams, clientConfig);
 
     this.projects.locations.integrations = {};
-    this.projects.locations.integrations.recommendTasks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:recommendTasks', 'POST', apiParams, clientConfig);
-    this.projects.locations.integrations.schedule = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:schedule', 'POST', apiParams, clientConfig);
     this.projects.locations.integrations.generateIntegrationBranch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateIntegrationBranch', 'POST', apiParams, clientConfig);
-    this.projects.locations.integrations.generateJavascript = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateJavascript', 'POST', apiParams, clientConfig);
     this.projects.locations.integrations.execute = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:execute', 'POST', apiParams, clientConfig);
+    this.projects.locations.integrations.recommendTasks = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:recommendTasks', 'POST', apiParams, clientConfig);
+    this.projects.locations.integrations.generateJavascript = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateJavascript', 'POST', apiParams, clientConfig);
+    this.projects.locations.integrations.schedule = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:schedule', 'POST', apiParams, clientConfig);
     this.projects.locations.integrations.generateIntegrationDocument = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v2/{+parent}:generateIntegrationDocument', 'POST', apiParams, clientConfig);
 
     this.projects.locations.integrations.executions = {};
