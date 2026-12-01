@@ -4,8 +4,8 @@ Auto-generated client library for using the **Google Play Games Services Managem
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 16:20:28 GMT
-- **Last Modified:** Sun, 15 Nov 2026 16:20:28 GMT
+- **Last Checked:** Tue, 01 Dec 2026 01:26:08 GMT
+- **Last Modified:** Tue, 01 Dec 2026 01:26:08 GMT
 - **Created:** Sun, 20 Jul 2025 16:34:12 GMT
 
 
@@ -13,98 +13,6 @@ Auto-generated client library for using the **Google Play Games Services Managem
 ---
 
 ## API Reference
-
-### `applications`
-
-#### `applications.listHidden()`
-
-Get the list of players hidden from the given application. This method is only available to user accounts for your developer console.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
-| `params.maxResults` | `integer` | No | The maximum number of player resources to return in the response, used for paging. For any response, the actual number of player resources returned may be less than the specified `maxResults`. |
-| `params.pageToken` | `string` | No | The token returned by the previous request. |
-
-### `scores`
-
-#### `scores.resetAll()`
-
-Resets all scores for all leaderboards for the currently authenticated players. This method is only accessible to whitelisted tester accounts for your application.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-
-#### `scores.resetMultipleForAllPlayers()`
-
-Resets scores for the leaderboards with the given IDs for all players. This method is only available to user accounts for your developer console. Only draft leaderboards may be reset.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `scores.resetAllForAllPlayers()`
-
-Resets scores for all draft leaderboards for all players. This method is only available to user accounts for your developer console.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-
-#### `scores.resetForAllPlayers()`
-
-Resets scores for the leaderboard with the given ID for all players. This method is only available to user accounts for your developer console. Only draft leaderboards can be reset.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.leaderboardId` | `string` | Yes | The ID of the leaderboard. |
-
-#### `scores.reset()`
-
-Resets scores for the leaderboard with the given ID for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.leaderboardId` | `string` | Yes | The ID of the leaderboard. |
-
-### `events`
-
-#### `events.resetAll()`
-
-Resets all player progress on all events for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-
-#### `events.reset()`
-
-Resets all player progress on the event with the given ID for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.eventId` | `string` | Yes | The ID of the event. |
-
-#### `events.resetMultipleForAllPlayers()`
-
-Resets events with the given IDs for all players. This method is only available to user accounts for your developer console. Only draft events may be reset.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.requestBody` | `object` | Yes | The request body. |
-
-#### `events.resetForAllPlayers()`
-
-Resets the event with the given ID for all players. This method is only available to user accounts for your developer console. Only draft events can be reset.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.eventId` | `string` | Yes | The ID of the event. |
-
-#### `events.resetAllForAllPlayers()`
-
-Resets all draft events for all players. This method is only available to user accounts for your developer console.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
 
 ### `players`
 
@@ -114,8 +22,8 @@ Hide the given player's leaderboard scores from the given application. This meth
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
 | `params.playerId` | `string` | Yes | A player ID. A value of `me` may be used in place of the authenticated player's ID. |
+| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
 
 #### `players.unhide()`
 
@@ -123,14 +31,34 @@ Unhide the given player's leaderboard scores from the given application. This me
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
 | `params.playerId` | `string` | Yes | A player ID. A value of `me` may be used in place of the authenticated player's ID. |
+| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
+
+### `applications`
+
+#### `applications.listHidden()`
+
+Get the list of players hidden from the given application. This method is only available to user accounts for your developer console.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.maxResults` | `integer` | No | The maximum number of player resources to return in the response, used for paging. For any response, the actual number of player resources returned may be less than the specified `maxResults`. |
+| `params.applicationId` | `string` | Yes | The application ID from the Google Play developer console. |
+| `params.pageToken` | `string` | No | The token returned by the previous request. |
 
 ### `achievements`
 
-#### `achievements.resetAllForAllPlayers()`
+#### `achievements.resetForAllPlayers()`
 
-Resets all draft achievements for all players. This method is only available to user accounts for your developer console.
+Resets the achievement with the given ID for all players. This method is only available to user accounts for your developer console. Only draft achievements can be reset.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.achievementId` | `string` | Yes | The ID of the achievement used by this method. |
+
+#### `achievements.resetAll()`
+
+Resets all achievements for the currently authenticated player for your application. This method is only accessible to whitelisted tester accounts for your application.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -151,17 +79,89 @@ Resets the achievement with the given ID for the currently authenticated player.
 |---|---|---|---|
 | `params.achievementId` | `string` | Yes | The ID of the achievement used by this method. |
 
-#### `achievements.resetAll()`
+#### `achievements.resetAllForAllPlayers()`
 
-Resets all achievements for the currently authenticated player for your application. This method is only accessible to whitelisted tester accounts for your application.
+Resets all draft achievements for all players. This method is only available to user accounts for your developer console.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+
+### `events`
+
+#### `events.resetMultipleForAllPlayers()`
+
+Resets events with the given IDs for all players. This method is only available to user accounts for your developer console. Only draft events may be reset.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `events.resetAllForAllPlayers()`
+
+Resets all draft events for all players. This method is only available to user accounts for your developer console.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 
-#### `achievements.resetForAllPlayers()`
+#### `events.resetAll()`
 
-Resets the achievement with the given ID for all players. This method is only available to user accounts for your developer console. Only draft achievements can be reset.
+Resets all player progress on all events for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.achievementId` | `string` | Yes | The ID of the achievement used by this method. |
+
+#### `events.reset()`
+
+Resets all player progress on the event with the given ID for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.eventId` | `string` | Yes | The ID of the event. |
+
+#### `events.resetForAllPlayers()`
+
+Resets the event with the given ID for all players. This method is only available to user accounts for your developer console. Only draft events can be reset.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.eventId` | `string` | Yes | The ID of the event. |
+
+### `scores`
+
+#### `scores.resetForAllPlayers()`
+
+Resets scores for the leaderboard with the given ID for all players. This method is only available to user accounts for your developer console. Only draft leaderboards can be reset.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.leaderboardId` | `string` | Yes | The ID of the leaderboard. |
+
+#### `scores.reset()`
+
+Resets scores for the leaderboard with the given ID for the currently authenticated player. This method is only accessible to whitelisted tester accounts for your application.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.leaderboardId` | `string` | Yes | The ID of the leaderboard. |
+
+#### `scores.resetAllForAllPlayers()`
+
+Resets scores for all draft leaderboards for all players. This method is only available to user accounts for your developer console.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+
+#### `scores.resetAll()`
+
+Resets all scores for all leaderboards for the currently authenticated players. This method is only accessible to whitelisted tester accounts for your application.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+
+#### `scores.resetMultipleForAllPlayers()`
+
+Resets scores for the leaderboards with the given IDs for all players. This method is only available to user accounts for your developer console. Only draft leaderboards may be reset.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.requestBody` | `object` | Yes | The request body. |
