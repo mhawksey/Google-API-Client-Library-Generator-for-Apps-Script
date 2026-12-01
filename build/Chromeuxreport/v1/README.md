@@ -4,7 +4,7 @@ Auto-generated client library for using the **Chrome UX Report API (version: v1)
 
 ## Metadata
 
-- **Last Checked:** Sun, 15 Nov 2026 15:38:36 GMT
+- **Last Checked:** Tue, 01 Dec 2026 00:52:04 GMT
 - **Last Modified:** Sun, 15 Nov 2026 15:38:36 GMT
 - **Created:** Sun, 20 Jul 2025 16:15:18 GMT
 
