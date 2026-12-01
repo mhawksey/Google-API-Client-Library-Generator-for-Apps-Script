@@ -19,30 +19,6 @@ class Cloudbilling {
     this._servicePath = '';
 
 
-    this.projects = {};
-    this.projects.updateBillingInfo = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/billingInfo', 'PUT', apiParams, clientConfig);
-    this.projects.getBillingInfo = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/billingInfo', 'GET', apiParams, clientConfig);
-
-    this.v1 = {};
-    this.v1.getCard = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/card', 'GET', apiParams, clientConfig);
-
-    this.billingAccounts = {};
-    this.billingAccounts.move = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:move', 'POST', apiParams, clientConfig);
-    this.billingAccounts.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.billingAccounts.testIamPermissions = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:testIamPermissions', 'POST', apiParams, clientConfig);
-    this.billingAccounts.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
-    this.billingAccounts.getIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:getIamPolicy', 'GET', apiParams, clientConfig);
-    this.billingAccounts.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/billingAccounts', 'GET', apiParams, clientConfig);
-    this.billingAccounts.setIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:setIamPolicy', 'POST', apiParams, clientConfig);
-    this.billingAccounts.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/billingAccounts', 'POST', apiParams, clientConfig);
-
-    this.billingAccounts.subAccounts = {};
-    this.billingAccounts.subAccounts.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/subAccounts', 'POST', apiParams, clientConfig);
-    this.billingAccounts.subAccounts.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/subAccounts', 'GET', apiParams, clientConfig);
-
-    this.billingAccounts.projects = {};
-    this.billingAccounts.projects.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/projects', 'GET', apiParams, clientConfig);
-
     this.organizations = {};
 
     this.organizations.billingAccounts = {};
@@ -51,15 +27,22 @@ class Cloudbilling {
     this.organizations.billingAccounts.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/billingAccounts', 'GET', apiParams, clientConfig);
 
     this.tasks = {};
-    this.tasks.subscribe = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:subscribe', 'GET', apiParams, clientConfig);
-    this.tasks.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.tasks.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:cancel', 'POST', apiParams, clientConfig);
+    this.tasks.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.tasks.subscribe = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:subscribe', 'GET', apiParams, clientConfig);
 
     this.tasks.pushNotificationConfigs = {};
     this.tasks.pushNotificationConfigs.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.tasks.pushNotificationConfigs.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/pushNotificationConfigs', 'GET', apiParams, clientConfig);
     this.tasks.pushNotificationConfigs.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}', 'POST', apiParams, clientConfig);
     this.tasks.pushNotificationConfigs.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
+
+    this.projects = {};
+    this.projects.getBillingInfo = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/billingInfo', 'GET', apiParams, clientConfig);
+    this.projects.updateBillingInfo = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/billingInfo', 'PUT', apiParams, clientConfig);
+
+    this.v1 = {};
+    this.v1.getCard = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/card', 'GET', apiParams, clientConfig);
 
     this.message = {};
     this.message.stream = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/message:stream', 'POST', apiParams, clientConfig);
@@ -70,6 +53,23 @@ class Cloudbilling {
 
     this.services.skus = {};
     this.services.skus.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/skus', 'GET', apiParams, clientConfig);
+
+    this.billingAccounts = {};
+    this.billingAccounts.testIamPermissions = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:testIamPermissions', 'POST', apiParams, clientConfig);
+    this.billingAccounts.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/billingAccounts', 'POST', apiParams, clientConfig);
+    this.billingAccounts.getIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:getIamPolicy', 'GET', apiParams, clientConfig);
+    this.billingAccounts.setIamPolicy = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+resource}:setIamPolicy', 'POST', apiParams, clientConfig);
+    this.billingAccounts.move = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:move', 'POST', apiParams, clientConfig);
+    this.billingAccounts.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+    this.billingAccounts.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/billingAccounts', 'GET', apiParams, clientConfig);
+    this.billingAccounts.patch = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'PATCH', apiParams, clientConfig);
+
+    this.billingAccounts.subAccounts = {};
+    this.billingAccounts.subAccounts.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/subAccounts', 'GET', apiParams, clientConfig);
+    this.billingAccounts.subAccounts.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/subAccounts', 'POST', apiParams, clientConfig);
+
+    this.billingAccounts.projects = {};
+    this.billingAccounts.projects.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}/projects', 'GET', apiParams, clientConfig);
   }
 
 /**
