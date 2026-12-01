@@ -22,30 +22,30 @@ class Devicerun {
     this.projects = {};
 
     this.projects.locations = {};
-    this.projects.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}/locations', 'GET', apiParams, clientConfig);
     this.projects.locations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}/locations', 'GET', apiParams, clientConfig);
 
-    this.projects.locations.devices = {};
-    this.projects.locations.devices.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.devices.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/devices', 'GET', apiParams, clientConfig);
+    this.projects.locations.operations = {};
+    this.projects.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}/operations', 'GET', apiParams, clientConfig);
+    this.projects.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:cancel', 'POST', apiParams, clientConfig);
 
     this.projects.locations.softwareVersions = {};
     this.projects.locations.softwareVersions.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/softwareVersions', 'GET', apiParams, clientConfig);
     this.projects.locations.softwareVersions.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
 
-    this.projects.locations.operations = {};
-    this.projects.locations.operations.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-    this.projects.locations.operations.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:cancel', 'POST', apiParams, clientConfig);
-    this.projects.locations.operations.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
-    this.projects.locations.operations.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}/operations', 'GET', apiParams, clientConfig);
-
     this.projects.locations.sessions = {};
-    this.projects.locations.sessions.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:cancel', 'POST', apiParams, clientConfig);
-    this.projects.locations.sessions.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
-    this.projects.locations.sessions.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/sessions', 'GET', apiParams, clientConfig);
-    this.projects.locations.sessions.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/sessions', 'POST', apiParams, clientConfig);
     this.projects.locations.sessions.batchGet = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/sessions:batchGet', 'GET', apiParams, clientConfig);
+    this.projects.locations.sessions.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'DELETE', apiParams, clientConfig);
+    this.projects.locations.sessions.cancel = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}:cancel', 'POST', apiParams, clientConfig);
+    this.projects.locations.sessions.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/sessions', 'POST', apiParams, clientConfig);
     this.projects.locations.sessions.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.sessions.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/sessions', 'GET', apiParams, clientConfig);
+
+    this.projects.locations.devices = {};
+    this.projects.locations.devices.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+name}', 'GET', apiParams, clientConfig);
+    this.projects.locations.devices.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1alpha/{+parent}/devices', 'GET', apiParams, clientConfig);
   }
 
 /**
