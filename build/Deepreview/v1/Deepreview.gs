@@ -20,26 +20,15 @@ class Deepreview {
 
 
     this.documents = {};
-    this.documents.estimateReviewCost = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+document}:estimateReviewCost', 'POST', apiParams, clientConfig);
     this.documents.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
-    this.documents.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
     this.documents.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/documents', 'GET', apiParams, clientConfig);
+    this.documents.delete = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'DELETE', apiParams, clientConfig);
+    this.documents.estimateReviewCost = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+document}:estimateReviewCost', 'POST', apiParams, clientConfig);
 
     this.documents.reviews = {};
     this.documents.reviews.create = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reviews', 'POST', apiParams, clientConfig);
     this.documents.reviews.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
     this.documents.reviews.list = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+parent}/reviews', 'GET', apiParams, clientConfig);
-
-    this.media = {};
-    this.media.download = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:download', 'GET', apiParams, clientConfig);
-    this.media.upload = async (apiParams = {}, clientConfig = {}) => {
-      // If apiParams.media is provided, use the upload path; otherwise, use the standard path.
-      const path = apiParams.media ? '/upload/v1/documents' : 'v1/documents';
-      return this._makeRequest(path, 'POST', apiParams, clientConfig);
-    };
-
-    this.v1 = {};
-    this.v1.getUserQuota = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
 
     this.operations = {};
 
@@ -47,6 +36,17 @@ class Deepreview {
 
     this.operations.documents.reviews = {};
     this.operations.documents.reviews.get = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
+
+    this.media = {};
+    this.media.upload = async (apiParams = {}, clientConfig = {}) => {
+      // If apiParams.media is provided, use the upload path; otherwise, use the standard path.
+      const path = apiParams.media ? '/upload/v1/documents' : 'v1/documents';
+      return this._makeRequest(path, 'POST', apiParams, clientConfig);
+    };
+    this.media.download = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}:download', 'GET', apiParams, clientConfig);
+
+    this.v1 = {};
+    this.v1.getUserQuota = async (apiParams = {}, clientConfig = {}) => this._makeRequest('v1/{+name}', 'GET', apiParams, clientConfig);
   }
 
 /**
