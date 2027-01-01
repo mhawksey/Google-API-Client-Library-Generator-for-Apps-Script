@@ -4,8 +4,8 @@ Auto-generated client library for using the **Agent Identity Credentials API (ve
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:31:21 GMT
-- **Last Modified:** Tue, 01 Dec 2026 00:31:21 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:31:04 GMT
+- **Last Modified:** Fri, 01 Jan 2027 00:31:04 GMT
 - **Created:** Sun, 15 Nov 2026 15:26:02 GMT
 
 
@@ -22,15 +22,6 @@ Auto-generated client library for using the **Agent Identity Credentials API (ve
 
 ### `projects.locations.authProviders.credentials`
 
-#### `projects.locations.authProviders.credentials.retrieve()`
-
-Retrieves authorization credentials for an auth provider, or indicates what action needs to be taken to obtain credentials. If the `token` field in the response is populated, credential retrieval was successful. If one of the fields in the `result` oneof is populated, further action is required to obtain credentials, such as redirecting the user for consent. View comments on `RetrieveCredentialsResponse` for more information.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.authProvider` | `string` | Yes | Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `projects.locations.authProviders.credentials.finalize()`
 
 Finalizes the credentials after a successful consent flow.
@@ -43,6 +34,15 @@ Finalizes the credentials after a successful consent flow.
 #### `projects.locations.authProviders.credentials.exchange()`
 
 Swaps an input credential for a target credential as per the rules and provider defined in the given auth provider.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.authProvider` | `string` | Yes | Required. The resource name of the auth provider. Format: `projects/{project}/locations/{location}/authProviders/{auth_provider}` |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.authProviders.credentials.retrieve()`
+
+Retrieves authorization credentials for an auth provider, or indicates what action needs to be taken to obtain credentials. If the `token` field in the response is populated, credential retrieval was successful. If one of the fields in the `result` oneof is populated, further action is required to obtain credentials, such as redirecting the user for consent. View comments on `RetrieveCredentialsResponse` for more information.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
