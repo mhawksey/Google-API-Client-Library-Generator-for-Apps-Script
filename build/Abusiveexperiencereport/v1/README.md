@@ -4,8 +4,8 @@ Auto-generated client library for using the **Abusive Experience Report API (ver
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:29:39 GMT
-- **Last Modified:** Tue, 01 Dec 2026 00:29:39 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:29:39 GMT
+- **Last Modified:** Fri, 01 Jan 2027 00:29:39 GMT
 - **Created:** Sun, 20 Jul 2025 16:10:25 GMT
 
 
@@ -13,6 +13,15 @@ Auto-generated client library for using the **Abusive Experience Report API (ver
 ---
 
 ## API Reference
+
+### `violatingSites`
+
+#### `violatingSites.list()`
+
+Lists sites that are failing in the Abusive Experience Report.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
 
 ### `sites`
 
@@ -23,12 +32,3 @@ Gets a site's Abusive Experience Report summary.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The name of the site whose summary to get, e.g. `sites/http%3A%2F%2Fwww.google.com%2F`. Format: `sites/{site}` |
-
-### `violatingSites`
-
-#### `violatingSites.list()`
-
-Lists sites that are failing in the Abusive Experience Report.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
