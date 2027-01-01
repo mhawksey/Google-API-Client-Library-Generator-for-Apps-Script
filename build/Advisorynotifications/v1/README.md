@@ -4,8 +4,8 @@ Auto-generated client library for using the **Advisory Notifications API (versio
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:30:56 GMT
-- **Last Modified:** Sun, 15 Nov 2026 15:25:31 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:30:43 GMT
+- **Last Modified:** Fri, 01 Jan 2027 00:30:43 GMT
 - **Created:** Sun, 20 Jul 2025 16:11:19 GMT
 
 
@@ -18,14 +18,6 @@ Auto-generated client library for using the **Advisory Notifications API (versio
 
 ### `organizations.locations`
 
-#### `organizations.locations.getSettings()`
-
-Get notification settings.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
-
 #### `organizations.locations.updateSettings()`
 
 Update notification settings.
@@ -35,6 +27,14 @@ Update notification settings.
 | `params.name` | `string` | Yes | Identifier. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
 | `params.requestBody` | `object` | Yes | The request body. |
 
+#### `organizations.locations.getSettings()`
+
+Get notification settings.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
+
 ### `organizations.locations.notifications`
 
 #### `organizations.locations.notifications.list()`
@@ -43,11 +43,11 @@ Lists notifications under a given parent.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.view` | `string` | No | Specifies which parts of the notification resource should be returned in the response. |
 | `params.parent` | `string` | Yes | Required. The parent, which owns this collection of notifications. Must be of the form "organizations/{organization}/locations/{location}" or "projects/{project}/locations/{location}". |
-| `params.pageToken` | `string` | No | A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. |
-| `params.pageSize` | `integer` | No | The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
 | `params.languageCode` | `string` | No | ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. |
+| `params.pageSize` | `integer` | No | The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
+| `params.pageToken` | `string` | No | A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. |
+| `params.view` | `string` | No | Specifies which parts of the notification resource should be returned in the response. |
 
 #### `organizations.locations.notifications.get()`
 
@@ -62,14 +62,6 @@ Gets a notification.
 
 ### `projects.locations`
 
-#### `projects.locations.getSettings()`
-
-Get notification settings.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
-
 #### `projects.locations.updateSettings()`
 
 Update notification settings.
@@ -78,6 +70,14 @@ Update notification settings.
 |---|---|---|---|
 | `params.name` | `string` | Yes | Identifier. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.getSettings()`
+
+Get notification settings.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the settings to retrieve. Format: organizations/{organization}/locations/{location}/settings or projects/{projects}/locations/{location}/settings. |
 
 ### `projects.locations.notifications`
 
@@ -96,8 +96,8 @@ Lists notifications under a given parent.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
+| `params.pageSize` | `integer` | No | The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
 | `params.pageToken` | `string` | No | A page token returned from a previous request. When paginating, all other parameters provided in the request must match the call that returned the page token. |
 | `params.parent` | `string` | Yes | Required. The parent, which owns this collection of notifications. Must be of the form "organizations/{organization}/locations/{location}" or "projects/{project}/locations/{location}". |
-| `params.languageCode` | `string` | No | ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. |
-| `params.pageSize` | `integer` | No | The maximum number of notifications to return. The service may return fewer than this value. If unspecified or equal to 0, at most 50 notifications will be returned. The maximum value is 50; values above 50 will be coerced to 50. |
 | `params.view` | `string` | No | Specifies which parts of the notification resource should be returned in the response. |
+| `params.languageCode` | `string` | No | ISO code for requested localization language. If unset, will be interpereted as "en". If the requested language is valid, but not supported for this notification, English will be returned with an "Not applicable" LocalizationState. If the ISO code is invalid (i.e. not a real language), this RPC will throw an error. |
