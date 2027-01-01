@@ -4,7 +4,7 @@ Auto-generated client library for using the **Accelerated Mobile Pages (AMP) URL
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:29:42 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:29:41 GMT
 - **Last Modified:** Thu, 30 Apr 2026 23:21:31 GMT
 - **Created:** Sun, 20 Jul 2025 16:10:29 GMT
 
