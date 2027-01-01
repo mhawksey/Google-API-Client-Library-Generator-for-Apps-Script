@@ -4,8 +4,8 @@ Auto-generated client library for using the **Agencies and Brands API (version: 
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:31:01 GMT
-- **Last Modified:** Tue, 01 Dec 2026 00:31:01 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:30:47 GMT
+- **Last Modified:** Fri, 01 Jan 2027 00:30:47 GMT
 - **Created:** Sun, 15 Nov 2026 15:25:37 GMT
 
 
@@ -17,6 +17,27 @@ Auto-generated client library for using the **Agencies and Brands API (version: 
 ### `agencies`
 
 ### `agencies.reports`
+
+#### `agencies.reports.get()`
+
+Retrieves a `Report` object.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the report. Format: `agencies/{account_id}/reports/{report_id}` |
+
+#### `agencies.reports.list()`
+
+Lists `Report` objects.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.skip` | `integer` | No | Optional. Number of individual resources to skip while paginating. |
+| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. |
+| `params.parent` | `string` | Yes | Required. The parent, which owns this collection of reports. Format: `agencies/{account_id}` |
+| `params.pageSize` | `integer` | No | Optional. The maximum number of `Reports` to return. The service may return fewer than this value. If unspecified, at most 50 `Reports` will be returned. The maximum value is 1000; values greater than 1000 will be coerced to 1000. |
+| `params.filter` | `string` | No | Optional. Expression to filter the response. See syntax details at https://developers.google.com/ad-manager/api/beta/filters |
+| `params.orderBy` | `string` | No | Optional. Expression to specify sorting order. See syntax details at https://developers.google.com/ad-manager/api/beta/filters#order |
 
 #### `agencies.reports.patch()`
 
@@ -37,35 +58,6 @@ Initiates the execution of an existing report asynchronously. Users can get the 
 | `params.name` | `string` | Yes | Required. The report to run. Format: `agencies/{account_id}/reports/{report_id}` |
 | `params.requestBody` | `object` | Yes | The request body. |
 
-#### `agencies.reports.delete()`
-
-Deletes a `Report` object.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. Resource name of the report to delete. Format: `agencies/{account_id}/reports/{report_id}` |
-
-#### `agencies.reports.list()`
-
-Lists `Report` objects.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.pageSize` | `integer` | No | Optional. The maximum number of `Reports` to return. The service may return fewer than this value. If unspecified, at most 50 `Reports` will be returned. The maximum value is 1000; values greater than 1000 will be coerced to 1000. |
-| `params.parent` | `string` | Yes | Required. The parent, which owns this collection of reports. Format: `agencies/{account_id}` |
-| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token. |
-| `params.filter` | `string` | No | Optional. Expression to filter the response. See syntax details at https://developers.google.com/ad-manager/api/beta/filters |
-| `params.skip` | `integer` | No | Optional. Number of individual resources to skip while paginating. |
-| `params.orderBy` | `string` | No | Optional. Expression to specify sorting order. See syntax details at https://developers.google.com/ad-manager/api/beta/filters#order |
-
-#### `agencies.reports.get()`
-
-Retrieves a `Report` object.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the report. Format: `agencies/{account_id}/reports/{report_id}` |
-
 #### `agencies.reports.create()`
 
 Creates a `Report` object.
@@ -74,6 +66,26 @@ Creates a `Report` object.
 |---|---|---|---|
 | `params.parent` | `string` | Yes | Required. The parent resource where this `Report` will be created. Format: `agencies/{account_id}` |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `agencies.reports.delete()`
+
+Deletes a `Report` object.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. Resource name of the report to delete. Format: `agencies/{account_id}/reports/{report_id}` |
+
+### `agencies.reports.results`
+
+#### `agencies.reports.results.fetchRows()`
+
+Returns the result rows from a completed report. The caller must have previously called `RunReport` and waited for that operation to complete. The rows will be returned according to the order specified by the `sorts` member of the report definition.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | The report result being fetched. Format: `agencies/{account_id}/reports/{report_id}/results/{report_result_id}` |
+| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `FetchReportResultRows` call. Provide this to retrieve the second and subsequent batches of rows. |
+| `params.pageSize` | `integer` | No | Optional. The maximum number of rows to return. The service may return fewer than this value. If unspecified, at most 1,000 rows will be returned. The maximum value is 10,000; values greater than 10,000 will be reduced to 10,000. |
 
 ### `agencies.reports.operations`
 
@@ -84,15 +96,3 @@ Gets the latest state of a long-running operation. Clients can use this method t
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `params.name` | `string` | Yes | The name of the operation resource. |
-
-### `agencies.reports.results`
-
-#### `agencies.reports.results.fetchRows()`
-
-Returns the result rows from a completed report. The caller must have previously called `RunReport` and waited for that operation to complete. The rows will be returned according to the order specified by the `sorts` member of the report definition.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.pageToken` | `string` | No | Optional. A page token, received from a previous `FetchReportResultRows` call. Provide this to retrieve the second and subsequent batches of rows. |
-| `params.name` | `string` | Yes | The report result being fetched. Format: `agencies/{account_id}/reports/{report_id}/results/{report_result_id}` |
-| `params.pageSize` | `integer` | No | Optional. The maximum number of rows to return. The service may return fewer than this value. If unspecified, at most 1,000 rows will be returned. The maximum value is 10,000; values greater than 10,000 will be reduced to 10,000. |
