@@ -4,8 +4,8 @@ Auto-generated client library for using the **API Keys API (version: v2)** in Go
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:33:50 GMT
-- **Last Modified:** Tue, 01 Dec 2026 00:33:50 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:33:15 GMT
+- **Last Modified:** Fri, 01 Jan 2027 00:33:15 GMT
 - **Created:** Sun, 20 Jul 2025 16:12:43 GMT
 
 
@@ -20,42 +20,15 @@ Auto-generated client library for using the **API Keys API (version: v2)** in Go
 
 ### `projects.locations.keys`
 
-#### `projects.locations.keys.delete()`
-
-Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key will be purged from the project. NOTE: Key is a global resource; hence the only supported value for location is `global`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.checkExistingUsage` | `string` | No | Optional. Defines the behavior for checking existing usage when deleting a key. |
-| `params.name` | `string` | Yes | Required. The resource name of the API key to be deleted. |
-| `params.etag` | `string` | No | Optional. The etag known to the client for the expected state of the key. This is to be used for optimistic concurrency. |
-
-#### `projects.locations.keys.undelete()`
-
-Undeletes an API key which was deleted within 30 days. NOTE: Key is a global resource; hence the only supported value for location is `global`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the API key to be undeleted. |
-| `params.requestBody` | `object` | Yes | The request body. |
-
 #### `projects.locations.keys.create()`
 
-Creates a new API key. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+Creates a new API key. The key string of the API key is included in the response and can afterward only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.keyId` | `string` | No | User specified key id (optional). If specified, it will become the final component of the key resource name. The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the id must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. The id must NOT be a UUID-like string. |
 | `params.parent` | `string` | Yes | Required. The project in which the API key is created. The parent field must be in format of "projects//locations/global". |
+| `params.keyId` | `string` | No | User specified key id (optional). If specified, it will become the final component of the key resource name. The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the id must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. The id must NOT be a UUID-like string. |
 | `params.requestBody` | `object` | Yes | The request body. |
-
-#### `projects.locations.keys.getKeyString()`
-
-Get the key string for an API key. NOTE: Key is a global resource; hence the only supported value for location is `global`.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `params.name` | `string` | Yes | Required. The resource name of the API key to be retrieved. |
 
 #### `projects.locations.keys.get()`
 
@@ -65,20 +38,36 @@ Gets the metadata for an API key. The key string of the API key isn't included i
 |---|---|---|---|
 | `params.name` | `string` | Yes | Required. The resource name of the API key to get. |
 
-#### `projects.locations.keys.list()`
+#### `projects.locations.keys.undelete()`
 
-Lists the API keys owned by a project. The key string of the API key isn't included in the response. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+Undeletes an API key which was deleted within 30 days. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `params.parent` | `string` | Yes | Required. Lists all API keys associated with this project. The parent field must be in format of "projects//locations/global". |
-| `params.pageToken` | `string` | No | Optional. Requests a specific page of results. |
-| `params.showDeleted` | `boolean` | No | Optional. Indicate that keys deleted in the past 30 days should also be returned. |
-| `params.pageSize` | `integer` | No | Optional. Specifies the maximum number of results to be returned at a time. |
+| `params.name` | `string` | Yes | Required. The resource name of the API key to be undeleted. |
+| `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.keys.delete()`
+
+Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key will be purged from the project. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the API key to be deleted. |
+| `params.etag` | `string` | No | Optional. The etag known to the client for the expected state of the key. This is to be used for optimistic concurrency. |
+| `params.checkExistingUsage` | `string` | No | Optional. Defines the behavior for checking existing usage when deleting a key. |
+
+#### `projects.locations.keys.getKeyString()`
+
+Get the key string for an API key. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.name` | `string` | Yes | Required. The resource name of the API key to be retrieved. |
 
 #### `projects.locations.keys.patch()`
 
-Patches the modifiable fields of an API key. The key string of the API key isn't included in the response. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+Patches the modifiable fields of an API key. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -86,6 +75,17 @@ Patches the modifiable fields of an API key. The key string of the API key isn't
 | `params.checkExistingUsage` | `string` | No | Optional. Defines the behavior for checking existing usage when updating a key. |
 | `params.updateMask` | `string` | No | The field mask specifies which fields to be updated as part of this request. All other fields are ignored. Mutable fields are: `display_name`, `restrictions`, and `annotations`. If an update mask is not provided, the service treats it as an implied mask equivalent to all allowed fields that are set on the wire. If the field mask has a special value "*", the service treats it equivalent to replace all allowed mutable fields. |
 | `params.requestBody` | `object` | Yes | The request body. |
+
+#### `projects.locations.keys.list()`
+
+Lists the API keys owned by a project. The key string of the API key isn't included in the response. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `params.pageToken` | `string` | No | Optional. Requests a specific page of results. |
+| `params.pageSize` | `integer` | No | Optional. Specifies the maximum number of results to be returned at a time. |
+| `params.parent` | `string` | Yes | Required. Lists all API keys associated with this project. The parent field must be in format of "projects//locations/global". |
+| `params.showDeleted` | `boolean` | No | Optional. Indicate that keys deleted in the past 30 days should also be returned. |
 
 ### `operations`
 
