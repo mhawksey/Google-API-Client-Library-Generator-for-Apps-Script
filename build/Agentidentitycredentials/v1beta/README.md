@@ -4,7 +4,7 @@ Auto-generated client library for using the **Agent Identity Credentials API (ve
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:31:26 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:31:06 GMT
 - **Last Modified:** Tue, 01 Dec 2026 00:31:26 GMT
 - **Created:** Sun, 15 Nov 2026 15:26:07 GMT
 
