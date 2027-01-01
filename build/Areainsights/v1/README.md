@@ -4,7 +4,7 @@ Auto-generated client library for using the **Places Aggregate API (version: v1)
 
 ## Metadata
 
-- **Last Checked:** Tue, 01 Dec 2026 00:34:32 GMT
+- **Last Checked:** Fri, 01 Jan 2027 00:33:49 GMT
 - **Last Modified:** Thu, 30 Apr 2026 23:24:58 GMT
 - **Created:** Sun, 20 Jul 2025 16:13:10 GMT
 
